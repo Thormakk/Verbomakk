@@ -119,3 +119,7 @@
 .vp-voz small{font-size:11px;opacity:.75}
 .vp-voz[aria-selected="true"],.vp-voz[aria-selected="true"]:hover{background:var(--acento);border-color:var(--acento);color:var(--hoja);font-weight:700}
 .vp-idioma small{font-size:10px;opacity:.7;margin-left:4px;letter-spacing:.02em}
+.desp .desp-lista.vp{border-radius:8px 0 8px 8px;clip-path:inset(0 -40px -40px -40px round 8px 0 8px 8px)}
+.desp.arriba .desp-lista.vp{border-radius:8px 8px 0 8px;border-bottom:1px solid var(--linea);clip-path:inset(-40px -40px 0 -40px round 8px 8px 0 8px)}
+.desp:has(.vp) .desp-boton[aria-expanded="true"]{border-bottom-color:transparent}
+.desp.arriba:has(.vp) .desp-boton[aria-expanded="true"]{border-top-color:transparent;border-bottom-color:var(--linea2)}

@@ -38,6 +38,12 @@
   if (!(window.CSS && CSS.supports && CSS.supports("transition-timing-function", RES_E))) RES_E = "cubic-bezier(.22,.8,.25,1)";
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) DUR_E = 0;
   var empujado = null, ESPACIO_BARRA = 14, CERCA = 48;
+  function corrida(el) {
+    var b = el.closest(".h-opciones");
+    if (!b) return 0;
+    var m = getComputedStyle(b).transform, v = m && m !== "none" ? m.match(/\(([^)]+)\)/) : null;
+    return v ? parseFloat(v[1].split(",")[5]) || 0 : 0;
+  }
   function altoDe(ul) {
     var vis = ul.style.visibility, oculto = ul.hidden;
     ul.style.visibility = "hidden";
@@ -48,7 +54,12 @@
     return h;
   }
   function tapariaAnuncio(boton, ul, haciaArriba, corrido) {
-    var h = altoDe(ul), r = boton.getBoundingClientRect(), top = r.bottom, bot = top + h;
+    var h = altoDe(ul), r0 = boton.getBoundingClientRect(), c0 = corrida(boton), r = {
+      top: r0.top - c0,
+      bottom: r0.bottom - c0,
+      left: r0.left,
+      right: r0.right
+    }, top = r.bottom, bot = top + h;
     if (haciaArriba) {
       bot = r.top + (corrido || 0);
       top = bot - h;
@@ -77,7 +88,7 @@
     var bloque = dp.closest(".h-opciones");
     var cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
     var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA;
-    var falta = techo - (boton.getBoundingClientRect().top - altoDe(ul));
+    var falta = techo - (boton.getBoundingClientRect().top - corrida(boton) - altoDe(ul));
     if (falta <= 0) return 0;
     if (!bloque) {
       var conBarra = (cab ? cab.offsetHeight : 0) + ESPACIO_BARRA - (boton.getBoundingClientRect().top - altoDe(ul));
@@ -96,7 +107,7 @@
     dp.classList.toggle("arriba", filaHaciaArriba(dp));
     if (!dp.classList.contains("arriba")) return;
     var bloque = dp.closest(".h-opciones"), cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
-    var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA, falta = Math.max(0, Math.ceil(techo - (boton.getBoundingClientRect().top - altoDe(lista))));
+    var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA, falta = Math.max(0, Math.ceil(techo - (boton.getBoundingClientRect().top - corrida(boton) - altoDe(lista))));
     if (tapariaAnuncio(boton, lista, true, bloque ? falta : 0) && reintentar && window.scrollY > 0) {
       lista.style.visibility = "hidden";
       window.scrollTo({
