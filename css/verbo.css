@@ -86,3 +86,5 @@
 .nb-editor table{border-collapse:collapse;margin:.5em 0;max-width:100%}
 .nb-editor td,.nb-editor th{border:1px solid var(--linea2);padding:4px 8px;min-width:70px;vertical-align:top}
 .nb-editor th{font-weight:700;text-align:left}
+.leido-acciones button:not(.boton-principal):disabled{opacity:.4;cursor:default}
+.vb-gen .leido-acciones{flex-wrap:wrap;align-items:center}

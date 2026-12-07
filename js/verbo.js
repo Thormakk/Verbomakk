@@ -1410,6 +1410,10 @@
     function cuenta() {
       var w = palabras(ed.innerText);
       cu.textContent = w === 1 ? T("1 palabra") : F("{0} palabras", num(w));
+      var nada = vacio();
+      [ "n-bajar", "n-docx", "n-html", "n-copiar", "n-borrar" ].forEach(function(id) {
+        $(id).disabled = nada;
+      });
     }
     function guardar() {
       try {
