@@ -593,7 +593,7 @@
       return c === "in" ? "id" : c === "cmn" ? "zh" : c;
     }
     function mostrar() {
-      caja.querySelector(".desp-valor").textContent = vozCorta(voz) + " · " + idiomaCorto(voz.lang);
+      caja.querySelector(".desp-valor").textContent = vozCorta(voz) + (/\bfemale\b/i.test(voz.name) ? " ♀" : /\bmale\b/i.test(voz.name) ? " ♂" : "") + " · " + idiomaCorto(voz.lang);
       marcado = clave(voz.lang);
       armarPanel();
     }
@@ -678,6 +678,28 @@
         b.appendChild(sp);
         gi.appendChild(b);
       });
+      var delGrupo = voces.filter(function(v) {
+        return clave(v.lang) === marcado;
+      }), cortos = {};
+      delGrupo.forEach(function(v) {
+        var k = vozCorta(v) + (v.localService === false ? "*" : "");
+        cortos[k] = (cortos[k] || 0) + 1;
+      });
+      function distinto(v) {
+        var k = vozCorta(v) + (v.localService === false ? "*" : "");
+        if (cortos[k] < 2) return "";
+        var mias = v.name.split(/[\s\-()]+/), otras = {};
+        delGrupo.forEach(function(o) {
+          if (o !== v && vozCorta(o) === vozCorta(v)) o.name.split(/[\s\-()]+/).forEach(function(t) {
+            otras[t] = 1;
+          });
+        });
+        return mias.filter(function(t) {
+          return t && !otras[t];
+        }).map(function(t) {
+          return /^female$/i.test(t) ? "♀" : /^male$/i.test(t) ? "♂" : t;
+        }).join(" ");
+      }
       voces.forEach(function(v, i) {
         if (clave(v.lang) !== marcado) return;
         var b = d.createElement("button");
@@ -687,7 +709,8 @@
         b.setAttribute("role", "option");
         b.setAttribute("aria-selected", String(v === voz));
         b.innerHTML = "<span></span>" + (v.localService === false ? "<small></small>" : "");
-        b.firstChild.textContent = vozCorta(v);
+        var dif = distinto(v);
+        b.firstChild.textContent = vozCorta(v) + (dif ? " " + dif : "");
         if (b.lastChild.tagName === "SMALL") b.lastChild.textContent = T("en línea");
         gv.appendChild(b);
       });
