@@ -1273,7 +1273,13 @@
         tg = CAMBIO[tg] || tg;
         if (c.tagName === "SPAN" || c.tagName === "FONT") {
           var st = c.getAttribute("style") || "", neg = /font-weight\s*:\s*(bold|[6-9]00)/i.test(st), cur = /font-style\s*:\s*italic/i.test(st);
-          var adentro = dest;
+          var adentro = dest, tm = /(^|\s)t-(p|g|mg)(\s|$)/.exec(c.className || "");
+          if (tm) {
+            var sp = d.createElement("span");
+            sp.className = "t-" + tm[2];
+            adentro.appendChild(sp);
+            adentro = sp;
+          }
           if (neg) {
             var b = d.createElement("b");
             adentro.appendChild(b);
@@ -1342,6 +1348,7 @@
     try {
       d.execCommand("defaultParagraphSeparator", false, "p");
     } catch (e) {}
+    if (!ed.firstElementChild) ed.innerHTML = "<p>" + (ed.textContent.trim() ? esc(ed.textContent) : "<br>") + "</p>";
     function arreglar() {
       ed.querySelectorAll("p,h2,h3").forEach(function(b) {
         if (!b.querySelector("ul,ol,table,p,h2,h3")) return;
@@ -1486,7 +1493,111 @@
       if (s.rangeCount && ed.contains(s.anchorNode)) guardada = s.getRangeAt(0).cloneRange();
     });
     barra.addEventListener("mousedown", function(e) {
-      if (e.target.closest(".nb-b")) e.preventDefault();
+      if (e.target.closest("button, .nb-celdas span")) e.preventDefault();
+    });
+    function cerrarMenus(salvo) {
+      barra.querySelectorAll(".nb-menu").forEach(function(m) {
+        if (m !== salvo) {
+          m.hidden = true;
+          m.parentNode.querySelector(".nb-abre").setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    function abrirMenu(boton) {
+      var m = boton.parentNode.querySelector(".nb-menu"), abrir = m.hidden;
+      cerrarMenus(m);
+      m.hidden = !abrir;
+      boton.setAttribute("aria-expanded", abrir ? "true" : "false");
+      if (abrir && m.classList.contains("nb-grilla")) marcarGrilla(1, 1);
+      if (abrir && m.classList.contains("nb-tam")) marcarTam();
+    }
+    d.addEventListener("mousedown", function(e) {
+      if (!e.target.closest(".nb-pop")) cerrarMenus();
+    });
+    d.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") cerrarMenus();
+    });
+    var menuTam = barra.querySelector(".nb-tam");
+    function tamActual() {
+      var s = getSelection(), n = s.anchorNode;
+      n = n && (n.nodeType === 1 ? n : n.parentNode);
+      var sp = n && n.closest && n.closest("span.t-p,span.t-g,span.t-mg");
+      return sp && ed.contains(sp) ? sp.className.slice(2) : "";
+    }
+    function marcarTam() {
+      var t = tamActual();
+      menuTam.querySelectorAll("button").forEach(function(b) {
+        b.classList.toggle("on", b.dataset.tam === t);
+      });
+    }
+    function ponerTam(t) {
+      reponer();
+      if (getSelection().isCollapsed) {
+        try {
+          getSelection().modify("move", "backward", "word");
+          getSelection().modify("extend", "forward", "word");
+        } catch (e) {}
+      }
+      try {
+        d.execCommand("styleWithCSS", false, false);
+      } catch (e) {}
+      d.execCommand("fontSize", false, "7");
+      ed.querySelectorAll('font[size="7"]').forEach(function(f) {
+        f.querySelectorAll("span.t-p,span.t-g,span.t-mg").forEach(function(x) {
+          while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x);
+          x.remove();
+        });
+        var nuevo = t ? d.createElement("span") : d.createDocumentFragment();
+        if (t) nuevo.className = "t-" + t;
+        var ini = f.firstChild, fin = f.lastChild;
+        while (f.firstChild) nuevo.appendChild(f.firstChild);
+        f.replaceWith(nuevo);
+        if (ini && fin) {
+          var r = d.createRange();
+          r.setStartBefore(ini);
+          r.setEndAfter(fin);
+          var s = getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }
+      });
+      ed.querySelectorAll("span.t-p,span.t-g,span.t-mg").forEach(function(x) {
+        if (!x.textContent) x.remove();
+      });
+      cerrarMenus();
+      cambio();
+      estado();
+    }
+    menuTam.addEventListener("click", function(e) {
+      var b = e.target.closest("button");
+      if (b) ponerTam(b.dataset.tam);
+    });
+    var celdas = barra.querySelector(".nb-celdas"), medida = barra.querySelector(".nb-medida");
+    for (var gi = 0; gi < 64; gi++) {
+      var sc = d.createElement("span");
+      sc.dataset.f = Math.floor(gi / 8) + 1;
+      sc.dataset.c = gi % 8 + 1;
+      celdas.appendChild(sc);
+    }
+    function marcarGrilla(f, c) {
+      celdas.querySelectorAll("span").forEach(function(x) {
+        x.classList.toggle("on", +x.dataset.f <= f && +x.dataset.c <= c);
+      });
+      medida.textContent = f + " × " + c;
+    }
+    celdas.addEventListener("mouseover", function(e) {
+      var x = e.target.closest("span");
+      if (x) marcarGrilla(+x.dataset.f, +x.dataset.c);
+    });
+    celdas.addEventListener("click", function(e) {
+      var x = e.target.closest("span");
+      if (!x) return;
+      cerrarMenus();
+      reponer();
+      if (!celda()) ponerTabla(+x.dataset.f, +x.dataset.c);
+      arreglar();
+      cambio();
+      estado();
     });
     function reponer() {
       if (ed.contains(getSelection().anchorNode)) return;
@@ -1503,13 +1614,13 @@
         s.addRange(r);
       }
     }
-    function ponerTabla() {
+    function ponerTabla(filas, cols) {
       var s = getSelection(), n = s.anchorNode, b = n && (n.nodeType === 1 ? n : n.parentNode);
       while (b && b.parentNode !== ed) b = b.parentNode;
       var t = d.createElement("table");
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < filas; i++) {
         var tr = t.insertRow();
-        for (var k = 0; k < 3; k++) tr.insertCell().appendChild(d.createElement("br"));
+        for (var k = 0; k < cols; k++) tr.insertCell().appendChild(d.createElement("br"));
       }
       var p = d.createElement("p");
       p.appendChild(d.createElement("br"));
@@ -1582,15 +1693,32 @@
       var x = e.target.closest(".nb-b");
       if (!x) return;
       var c = x.dataset.cmd;
+      if (x.classList.contains("nb-abre")) {
+        if (c === "tabla" && celda()) return;
+        abrirMenu(x);
+        return;
+      }
+      cerrarMenus();
       reponer();
       if (c === "p" || c === "h2" || c === "h3") {
         if (celda()) return;
         var actual = bloqueActual();
         if (actual === "LI") d.execCommand(d.queryCommandState("insertOrderedList") ? "insertOrderedList" : "insertUnorderedList");
         d.execCommand("formatBlock", false, "<" + (actual === c.toUpperCase() ? "p" : c) + ">");
-      } else if (c === "bold" || c === "italic") d.execCommand(c); else if (c === "ul") d.execCommand("insertUnorderedList"); else if (c === "ol") d.execCommand("insertOrderedList"); else if (c === "tabla") {
-        if (celda()) return;
-        ponerTabla();
+      } else if (c === "bold" || c === "italic") d.execCommand(c); else if (c === "ul") d.execCommand("insertUnorderedList"); else if (c === "ol") d.execCommand("insertOrderedList"); else if (c === "tabla-x") {
+        var td = celda();
+        if (td) {
+          var tb = td.closest("table"), sig = tb.nextElementSibling, q;
+          if (sig && sig.tagName === "P" && !sig.textContent.trim()) {
+            q = sig;
+            tb.remove();
+          } else {
+            q = d.createElement("p");
+            q.appendChild(d.createElement("br"));
+            tb.replaceWith(q);
+          }
+          ponerCursor(q);
+        }
       } else opTabla(c);
       arreglar();
       cambio();
@@ -1618,7 +1746,7 @@
       }), base() + ".txt");
     });
     function htmlCompleto() {
-      return '<!DOCTYPE html>\n<html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(T("Tu nota")) + "</title><style>" + 'body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;max-width:760px;margin:40px auto;padding:0 20px}' + "h2{font-size:1.45em;margin:.8em 0 .3em}h3{font-size:1.2em;margin:.7em 0 .25em}p{margin:0}" + "table{border-collapse:collapse;margin:.5em 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}" + "</style></head><body>\n" + limpio(ed.innerHTML) + "\n</body></html>\n";
+      return '<!DOCTYPE html>\n<html lang="' + LANG + '"><head><meta charset="utf-8"><title>' + esc(T("Tu nota")) + "</title><style>" + 'body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;max-width:760px;margin:40px auto;padding:0 20px}' + "h2{font-size:1.45em;margin:.8em 0 .3em}h3{font-size:1.2em;margin:.7em 0 .25em}p{margin:0}" + "table{border-collapse:collapse;margin:.5em 0}td{border:1px solid #999;padding:4px 8px;vertical-align:top}.t-p{font-size:.85em}.t-g{font-size:1.25em}.t-mg{font-size:1.55em}" + "</style></head><body>\n" + limpio(ed.innerHTML) + "\n</body></html>\n";
     }
     $("n-html").addEventListener("click", function() {
       Signo.bajar(new Blob([ htmlCompleto() ], {
@@ -1674,11 +1802,16 @@
     }
     function docx(raiz) {
       var cuerpo = [], nums = [];
-      function corridas(n, neg, cur) {
+      var MEDIDA = {
+        p: 19,
+        g: 28,
+        mg: 34
+      };
+      function corridas(n, neg, cur, tam) {
         var out = "";
         n.childNodes.forEach(function(c) {
           if (c.nodeType === 3) {
-            if (c.nodeValue) out += "<w:r>" + (neg || cur ? "<w:rPr>" + (neg ? "<w:b/>" : "") + (cur ? "<w:i/>" : "") + "</w:rPr>" : "") + '<w:t xml:space="preserve">' + xe(c.nodeValue.replace(/ /g, " ")) + "</w:t></w:r>";
+            if (c.nodeValue) out += "<w:r>" + (neg || cur || tam ? "<w:rPr>" + (neg ? "<w:b/>" : "") + (cur ? "<w:i/>" : "") + (tam ? '<w:sz w:val="' + tam + '"/><w:szCs w:val="' + tam + '"/>' : "") + "</w:rPr>" : "") + '<w:t xml:space="preserve">' + xe(c.nodeValue.replace(/\u00a0/g, " ")) + "</w:t></w:r>";
             return;
           }
           if (c.nodeType !== 1 || /^(UL|OL|TABLE)$/.test(c.tagName)) return;
@@ -1686,7 +1819,8 @@
             if (c.nextSibling) out += "<w:r><w:br/></w:r>";
             return;
           }
-          out += corridas(c, neg || c.tagName === "B" || c.tagName === "STRONG", cur || c.tagName === "I" || c.tagName === "EM");
+          var m = c.tagName === "SPAN" && /t-(p|g|mg)/.exec(c.className);
+          out += corridas(c, neg || c.tagName === "B" || c.tagName === "STRONG", cur || c.tagName === "I" || c.tagName === "EM", m ? MEDIDA[m[1]] : tam);
         });
         return out;
       }
