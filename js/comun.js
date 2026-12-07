@@ -55,6 +55,14 @@
       return q.width > 0 && q.left < r.right && q.right > r.left && q.top < bot && q.bottom > top;
     });
   }
+  function filaHaciaArriba(dp) {
+    var t = dp.getBoundingClientRect().top;
+    return Array.prototype.some.call(d.querySelectorAll(".desp"), function(x) {
+      if (!x.offsetParent || Math.abs(x.getBoundingClientRect().top - t) > 4) return false;
+      var b = x.querySelector(".desp-boton"), l = x.querySelector(".desp-lista");
+      return b && l && tapariaAnuncio(b, l);
+    });
+  }
   function empujarSiHaceFalta(dp, boton, ul) {
     var bloque = dp.closest(".h-opciones");
     if (!bloque) return;
@@ -86,13 +94,14 @@
   });
   S.desp = function(dp, alElegir) {
     var boton = dp.querySelector(".desp-boton"), lista = dp.querySelector(".desp-lista"), valor = dp.querySelector(".desp-valor");
+    if (lista.querySelectorAll("li").length > 6) lista.classList.add("dos");
     boton.addEventListener("click", function(ev) {
       ev.stopPropagation();
       var abrir = lista.hidden;
       cerrarTodas(lista);
       soltarEmpuje();
       if (abrir) {
-        dp.classList.toggle("arriba", tapariaAnuncio(boton, lista));
+        dp.classList.toggle("arriba", filaHaciaArriba(dp));
         if (dp.classList.contains("arriba")) empujarSiHaceFalta(dp, boton, lista);
       }
       mostrar(lista, abrir);

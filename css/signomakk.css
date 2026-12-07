@@ -1211,3 +1211,6 @@ body.sec-corriendo:not(.sec-mano) .procesando:not(.sec-trabajo){visibility:hidde
   html[data-anuncio="columna"] .capa-anuncio{right:auto;left:calc(50% + var(--anc)/2 + 150px)}
   html[data-anuncio="columna"] .portada :is(.zona,.zona.con-archivos,.sugeridas,.portada-gen,.cierre){max-width:var(--anc)}
 }
+.desp.arriba .desp-lista{top:auto;bottom:100%;border-top:1px solid var(--linea2);border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 -14px 28px rgba(0,0,0,.16);transform-origin:bottom center;clip-path:inset(-40px -40px 0 -40px round 6px 6px 0 0)}
+.desp.arriba .desp-lista.entrando,.desp.arriba .desp-lista.saliendo{clip-path:inset(100% 0 0 0 round 6px 6px 0 0)}
+.desp-lista.dos:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
