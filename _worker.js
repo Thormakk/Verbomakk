@@ -1,0 +1,562 @@
+const MAX_MENSAJE = 4e3, MAX_CORREO = 200, MAX_CORTO = 80, MAX_OPCIONES = 600;
+
+let tablasListas = false;
+
+async function tablas(db) {
+  if (tablasListas) return;
+  await db.batch([ db.prepare("CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, tipo TEXT NOT NULL, herramienta TEXT, causa TEXT, mensaje TEXT NOT NULL, correo TEXT)"), db.prepare("CREATE TABLE IF NOT EXISTS uso (dia TEXT NOT NULL, herramienta TEXT NOT NULL, accion TEXT NOT NULL, resultado TEXT NOT NULL, opciones TEXT NOT NULL, cantidad TEXT NOT NULL, tamano TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, herramienta, accion, resultado, opciones, cantidad, tamano))") ]);
+  tablasListas = true;
+}
+
+const json = (o, estado = 200) => new Response(JSON.stringify(o), {
+  status: estado,
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  }
+});
+
+const corto = (v, max = MAX_CORTO) => typeof v === "string" ? v.trim().slice(0, max) : "";
+
+const mismoSitio = req => {
+  const o = req.headers.get("origin");
+  return !o || o === new URL(req.url).origin;
+};
+
+const hoy = () => (new Date).toISOString().slice(0, 10);
+
+async function leerJson(req) {
+  if (+(req.headers.get("content-length") || 0) > 2e4) return null;
+  try {
+    return JSON.parse(await req.text());
+  } catch (e) {
+    return null;
+  }
+}
+
+async function turnstileOk(env, token) {
+  if (!env.TURNSTILE_SECRETO) return true;
+  if (!token) return false;
+  const f = new FormData;
+  f.append("secret", env.TURNSTILE_SECRETO);
+  f.append("response", token);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: f
+    });
+    return !!(await r.json()).success;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function mensaje(req, env) {
+  const d = await leerJson(req);
+  if (!d) return json({
+    ok: false
+  }, 400);
+  const texto = typeof d.mensaje === "string" ? d.mensaje.trim().slice(0, MAX_MENSAJE) : "";
+  const correo = corto(d.correo, MAX_CORREO);
+  if (!texto) return json({
+    ok: false,
+    error: "vacio"
+  }, 400);
+  if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return json({
+    ok: false,
+    error: "correo"
+  }, 400);
+  if (!await turnstileOk(env, d.token)) return json({
+    ok: false,
+    error: "verificacion"
+  }, 403);
+  await tablas(env.DB);
+  await env.DB.prepare("INSERT INTO mensajes (fecha, tipo, herramienta, causa, mensaje, correo) VALUES (?, ?, ?, ?, ?, ?)").bind((new Date).toISOString(), d.tipo === "te-sirvio" ? "te-sirvio" : "escribinos", corto(d.herramienta) || null, corto(d.causa) || null, texto, correo || null).run();
+  return json({
+    ok: true
+  });
+}
+
+const RANGOS = [ "", "1", "2-5", "6-20", "21+", "<1 MB", "1-10 MB", "10-50 MB", "50 MB+" ];
+
+async function contar(req, env) {
+  const d = await leerJson(req);
+  if (!d) return new Response(null, {
+    status: 400
+  });
+  return registrarUso(d, env, "");
+}
+
+async function registrarUso(d, env, prefijo) {
+  const h = corto(d.herramienta) && prefijo + corto(d.herramienta), a = corto(d.accion), r = corto(d.resultado);
+  if (!/^[a-z0-9-]+$/.test(h) || !/^[a-z-]+$/.test(a) || !/^[a-z0-9:-]+$/.test(r)) return new Response(null, {
+    status: 400
+  });
+  const c = RANGOS.includes(d.cantidad) ? d.cantidad : "", t = RANGOS.includes(d.tamano) ? d.tamano : "";
+  await tablas(env.DB);
+  await env.DB.prepare("INSERT INTO uso (dia, herramienta, accion, resultado, opciones, cantidad, tamano, n) VALUES (?, ?, ?, ?, ?, ?, ?, 1) " + "ON CONFLICT (dia, herramienta, accion, resultado, opciones, cantidad, tamano) DO UPDATE SET n = n + 1").bind(hoy(), h, a, r, corto(d.opciones, MAX_OPCIONES), c, t).run();
+  return new Response(null, {
+    status: 204
+  });
+}
+
+const ADMIN_HORAS = 12, ADMIN_MIN = 16;
+
+const enc = new TextEncoder;
+
+const hex = b => [ ...new Uint8Array(b) ].map(x => x.toString(16).padStart(2, "0")).join("");
+
+async function firma(env, texto) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(env.ADMIN_CLAVE), {
+    name: "HMAC",
+    hash: "SHA-256"
+  }, false, [ "sign" ]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(texto)));
+}
+
+function iguales(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+const claveLista = env => typeof env.ADMIN_CLAVE === "string" && env.ADMIN_CLAVE.length >= ADMIN_MIN;
+
+async function sesionValida(req, env) {
+  if (!claveLista(env)) return false;
+  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)admin=(\d+)\.([0-9a-f]{64})/);
+  if (!m || +m[1] < Date.now()) return false;
+  return iguales(m[2], await firma(env, "admin:" + m[1]));
+}
+
+async function claveCorrecta(env, clave) {
+  if (!claveLista(env) || typeof clave !== "string") return false;
+  return iguales(await firma(env, "x:" + clave), await firma(env, "x:" + env.ADMIN_CLAVE));
+}
+
+const paginaEntrar = error => new Response(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">\n<title>Verbomakk</title><style>body{margin:0;background:#F2EFE8;color:#2A2723;font:15px/1.5 system-ui,sans-serif}main{max-width:360px;margin:15vh auto;padding:0 20px}\nlabel{display:block;font-size:13px;color:#6E685E;margin-bottom:6px}input{width:100%;box-sizing:border-box;font:inherit;padding:8px 0;border:0;border-bottom:1px solid #2A2723;background:none;color:inherit;outline:none}\nbutton{margin-top:20px;background:none;border:.5px solid #8A4F0C;color:#8A4F0C;border-radius:6px;padding:6px 16px;font:inherit;cursor:pointer}.error{color:#8A4F0C;font-size:13px}</style></head><body><main>\n<form method="post" action="/admin/entrar"><label for="clave">Clave</label><input id="clave" name="clave" type="password" autocomplete="current-password" autofocus required>\n${error ? '<p class="error">Clave incorrecta.</p>' : ""}<button>Entrar</button></form></main></body></html>`, {
+  status: error ? 403 : 200,
+  headers: {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+    "x-robots-tag": "noindex"
+  }
+});
+
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;"
+}[c]));
+
+const USO_RESUMEN = "SELECT herramienta, " + "SUM(CASE WHEN accion = 'procesar' AND resultado = 'ok' THEN n ELSE 0 END) AS bien, " + "SUM(CASE WHEN accion = 'procesar' AND resultado LIKE 'error%' THEN n ELSE 0 END) AS mal, " + "SUM(CASE WHEN accion = 'procesar' AND resultado = 'cancelado' THEN n ELSE 0 END) AS cancelados, " + "SUM(CASE WHEN accion = 'te-sirvio' AND resultado = 'si' THEN n ELSE 0 END) AS si, " + "SUM(CASE WHEN accion = 'te-sirvio' AND resultado = 'no' THEN n ELSE 0 END) AS no " + "FROM uso WHERE dia >= ? GROUP BY herramienta ORDER BY bien DESC";
+
+const USO_ERRORES = "SELECT herramienta, resultado, SUM(n) AS n FROM uso WHERE dia >= ? AND resultado LIKE 'error%' GROUP BY herramienta, resultado ORDER BY n DESC LIMIT 50";
+
+const CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(b) {
+  let c = 4294967295;
+  for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ c >>> 8;
+  return (c ^ 4294967295) >>> 0;
+}
+
+function zip(archivos) {
+  const partes = [], central = [];
+  let pos = 0;
+  for (const [nombre, texto] of archivos) {
+    const n = enc.encode(nombre), d = enc.encode(texto), crc = crc32(d);
+    const cab = new DataView(new ArrayBuffer(30));
+    cab.setUint32(0, 67324752, true);
+    cab.setUint16(4, 20, true);
+    cab.setUint16(6, 2048, true);
+    cab.setUint32(14, crc, true);
+    cab.setUint32(18, d.length, true);
+    cab.setUint32(22, d.length, true);
+    cab.setUint16(26, n.length, true);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 33639248, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 2048, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, d.length, true);
+    cen.setUint32(24, d.length, true);
+    cen.setUint16(28, n.length, true);
+    cen.setUint32(42, pos, true);
+    partes.push(new Uint8Array(cab.buffer), n, d);
+    central.push(new Uint8Array(cen.buffer), n);
+    pos += 30 + n.length + d.length;
+  }
+  const largo = central.reduce((a, b) => a + b.length, 0), fin = new DataView(new ArrayBuffer(22));
+  fin.setUint32(0, 101010256, true);
+  fin.setUint16(8, archivos.length, true);
+  fin.setUint16(10, archivos.length, true);
+  fin.setUint32(12, largo, true);
+  fin.setUint32(16, pos, true);
+  return new Blob([ ...partes, ...central, new Uint8Array(fin.buffer) ]);
+}
+
+const xesc = t => String(t ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;"
+}[c]));
+
+function hoja(titulos, filas, anchos, ajustar = []) {
+  const col = i => String.fromCharCode(65 + i);
+  const celda = (v, i, r, s) => typeof v === "number" ? `<c r="${col(i)}${r}"${s}><v>${v}</v></c>` : `<c r="${col(i)}${r}" t="inlineStr"${s}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+  const fila = (f, r, s) => `<row r="${r}">${f.map((v, i) => celda(v, i, r, s ?? (ajustar.includes(i) ? ' s="3"' : ' s="2"'))).join("")}</row>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` + `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` + `<cols>${anchos.map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("")}</cols>` + `<sheetData>${fila(titulos, 1, ' s="1"')}${filas.map((f, i) => fila(f, i + 2)).join("")}</sheetData></worksheet>`;
+}
+
+function libro(hojas) {
+  const ns = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+  return zip([ [ "[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>` ], [ "_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships ${ns}><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` ], [ "xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${hojas.map(([n], i) => `<sheet name="${xesc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` ], [ "xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships ${ns}>${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` ], [ "xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>` ], ...hojas.map(([, xml], i) => [ `xl/worksheets/sheet${i + 1}.xml`, xml ]) ]);
+}
+
+function fechaLocal(zona) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: zona || "UTC"
+    }).format(new Date);
+  } catch (e) {
+    return (new Date).toISOString().slice(0, 10);
+  }
+}
+
+async function descargar(env, nombre, zona) {
+  const desde = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const msj = (await env.DB.prepare("SELECT * FROM mensajes ORDER BY id DESC").all()).results;
+  const uso = (await env.DB.prepare(USO_RESUMEN).bind(desde).all()).results;
+  const errores = (await env.DB.prepare(USO_ERRORES).bind(desde).all()).results;
+  const detalle = (await env.DB.prepare("SELECT dia, herramienta, accion, resultado, opciones, cantidad, tamano, n FROM uso ORDER BY dia DESC, herramienta, accion, resultado").all()).results;
+  const num = v => +v || 0;
+  const archivo = libro([ [ "Mensajes", hoja([ "Fecha (UTC)", "Tipo", "Herramienta", "Causa", "Mensaje", "Correo" ], msj.map(m => [ m.fecha.slice(0, 16).replace("T", " "), m.tipo === "te-sirvio" ? "¿Te sirvió?: No" : "Escribinos", m.herramienta || "", m.causa || "", m.mensaje, m.correo || "" ]), [ 17, 16, 22, 22, 70, 30 ], [ 4 ]) ], [ "Uso (30 días)", hoja([ "Herramienta", "Bien", "Con error", "Cancelados", "Te sirvió: sí", "No" ], uso.map(u => [ u.herramienta, num(u.bien), num(u.mal), num(u.cancelados), num(u.si), num(u.no) ]), [ 28, 10, 10, 11, 13, 8 ]) ], [ "Errores (30 días)", hoja([ "Herramienta", "Error", "Veces" ], errores.map(e => [ e.herramienta, e.resultado, num(e.n) ]), [ 28, 40, 8 ], [ 1 ]) ], [ "Detalle por día", hoja([ "Día", "Herramienta", "Acción", "Resultado", "Opciones", "Cantidad", "Tamaño", "Veces" ], detalle.map(d => [ d.dia, d.herramienta, d.accion, d.resultado, d.opciones, d.cantidad, d.tamano, num(d.n) ]), [ 11, 28, 12, 22, 40, 10, 10, 8 ]) ] ]);
+  return new Response(archivo, {
+    headers: {
+      "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "content-disposition": `attachment; filename="${nombre}-${fechaLocal(zona)}.xlsx"`,
+      "cache-control": "no-store",
+      "x-robots-tag": "noindex"
+    }
+  });
+}
+
+async function admin(req, env) {
+  const url = new URL(req.url);
+  if (!claveLista(env)) return new Response("Falta configurar ADMIN_CLAVE (16 caracteres o más).", {
+    status: 503,
+    headers: {
+      "content-type": "text/plain; charset=utf-8"
+    }
+  });
+  if (req.method === "POST" && url.pathname === "/admin/entrar") {
+    if (!mismoSitio(req) || !req.headers.get("origin")) return new Response(null, {
+      status: 403
+    });
+    const clave = (await req.formData()).get("clave");
+    if (!await claveCorrecta(env, clave)) {
+      await new Promise(r => setTimeout(r, 1e3));
+      return paginaEntrar(true);
+    }
+    const vence = Date.now() + ADMIN_HORAS * 36e5;
+    return new Response(null, {
+      status: 303,
+      headers: {
+        location: url.origin + "/admin/",
+        "set-cookie": `admin=${vence}.${await firma(env, "admin:" + vence)}; Path=/admin; Max-Age=${ADMIN_HORAS * 3600}; HttpOnly; Secure; SameSite=Strict`
+      }
+    });
+  }
+  if (url.pathname === "/admin/salir") return new Response(null, {
+    status: 303,
+    headers: {
+      location: url.origin + "/admin/",
+      "set-cookie": "admin=; Path=/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict"
+    }
+  });
+  if (!await sesionValida(req, env)) return paginaEntrar(false);
+  await tablas(env.DB);
+  if (req.method === "POST" && url.pathname === "/admin/borrar") {
+    if (!mismoSitio(req) || !req.headers.get("origin")) return new Response(null, {
+      status: 403
+    });
+    const id = +(await req.formData()).get("id");
+    if (id) await env.DB.prepare("DELETE FROM mensajes WHERE id = ?").bind(id).run();
+    return Response.redirect(url.origin + "/admin/", 303);
+  }
+  if (url.pathname === "/admin/descargar") return descargar(env, "verbomakk", req.cf && req.cf.timezone);
+  const msj = (await env.DB.prepare("SELECT * FROM mensajes ORDER BY id DESC LIMIT 500").all()).results;
+  const desde = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const uso = (await env.DB.prepare(USO_RESUMEN).bind(desde).all()).results;
+  const errores = (await env.DB.prepare(USO_ERRORES).bind(desde).all()).results;
+  const filasMsj = msj.map(m => `<article><p class="meta">${esc(m.fecha.slice(0, 16).replace("T", " "))} UTC · ${m.tipo === "te-sirvio" ? "“¿Te sirvió?”: No" : "Escribinos"}${m.herramienta ? " · " + esc(m.herramienta) : ""}${m.causa ? " · " + esc(m.causa) : ""}</p>` + `<p class="texto">${esc(m.mensaje)}</p><p class="meta">${m.correo ? `<a href="mailto:${esc(m.correo)}">${esc(m.correo)}</a>` : "Sin correo"}</p>` + `<form method="post" action="/admin/borrar"><input type="hidden" name="id" value="${m.id}"><button>Borrar</button></form></article>`).join("") || "<p>No hay mensajes.</p>";
+  const filasUso = uso.map(u => `<tr><td>${esc(u.herramienta)}</td><td>${u.bien}</td><td>${u.mal}</td><td>${u.cancelados}</td><td>${u.si}</td><td>${u.no}</td></tr>`).join("");
+  const filasErr = errores.map(e => `<tr><td>${esc(e.herramienta)}</td><td>${esc(e.resultado)}</td><td>${e.n}</td></tr>`).join("");
+  const avisos = [ !env.TURNSTILE_SECRETO && "Turnstile no está configurado: el formulario acepta mensajes sin verificación." ].filter(Boolean);
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">\n<title>Verbomakk — mensajes</title><style>body{margin:0;background:#F2EFE8;color:#2A2723;font:15px/1.5 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:32px 20px}\nh1{font-weight:400;font-size:28px;margin:0 0 24px}h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;margin:36px 0 12px;border-bottom:1px solid #2A2723;padding-bottom:8px}\narticle{border-bottom:1px solid #DCD6CA;padding:14px 0}.meta{color:#6E685E;font-size:13px;margin:0}.texto{white-space:pre-wrap;margin:6px 0}a{color:#8A4F0C}\nform{margin:6px 0 0}button{background:none;border:0;color:#8A4F0C;cursor:pointer;padding:0;font:inherit;font-size:13px}table{border-collapse:collapse;width:100%}\ntd,th{text-align:left;padding:6px 8px;border-bottom:1px solid #DCD6CA;font-size:14px}th{font-weight:500;color:#6E685E}.aviso{color:#8A4F0C}</style></head><body><main>\n<h1>Verbomakk — mensajes y uso</h1><p class="meta"><a href="/admin/descargar">Descargar todo (Excel)</a> · <a href="/admin/salir">Salir</a></p>${avisos.map(a => `<p class="aviso">${esc(a)}</p>`).join("")}\n<h2>Mensajes (${msj.length})</h2>${filasMsj}\n<h2>Uso de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Bien</th><th>Con error</th><th>Cancelados</th><th>Te sirvió: sí</th><th>No</th></tr>${filasUso || '<tr><td colspan="6">Sin datos.</td></tr>'}</table>\n<h2>Errores de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Error</th><th>Veces</th></tr>${filasErr || '<tr><td colspan="3">Sin errores.</td></tr>'}</table>\n</main></body></html>`;
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-robots-tag": "noindex"
+    }
+  });
+}
+
+function polarApi(env) {
+  return (env.POLAR_API || "https://api.polar.sh").replace(/\/$/, "");
+}
+
+async function polar(env, ruta, datos) {
+  const r = await fetch(polarApi(env) + ruta, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json"
+    },
+    body: JSON.stringify(Object.assign({
+      organization_id: env.POLAR_ORG
+    }, datos))
+  });
+  let d = {};
+  try {
+    d = await r.json();
+  } catch (e) {}
+  return {
+    status: r.status,
+    d: d
+  };
+}
+
+async function polarOrg(env, ruta) {
+  const r = await fetch(polarApi(env) + ruta, {
+    headers: {
+      authorization: "Bearer " + env.POLAR_TOKEN,
+      accept: "application/json"
+    }
+  });
+  if (!r.ok) throw new Error("polar " + r.status);
+  return r.json();
+}
+
+async function buscarClave(env, clave) {
+  for (let pag = 1; pag <= 50; pag++) {
+    const d = await polarOrg(env, "/v1/license-keys?organization_id=" + encodeURIComponent(env.POLAR_ORG) + "&limit=100&page=" + pag);
+    const k = (d.items || []).find(x => x.key === clave);
+    if (k) return k;
+    const max = d.pagination && d.pagination.max_page;
+    if (!d.items || !d.items.length || max && pag >= max) break;
+  }
+  return null;
+}
+
+function esNuestra(env, lk) {
+  return !env.POLAR_BENEFICIO || lk && lk.benefit_id === env.POLAR_BENEFICIO;
+}
+
+function textoClave(v, max) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+async function clave(req, env, accion) {
+  if (!env.POLAR_ORG) return json({
+    ok: false,
+    error: "sin-polar"
+  }, 503);
+  const b = await leerJson(req);
+  const k = textoClave(b && b.clave, 200), act = textoClave(b && b.activacion, 100);
+  if (accion === "activar") {
+    if (!k) return json({
+      estado: "invalida"
+    });
+    const r = await polar(env, "/v1/customer-portal/license-keys/activate", {
+      key: k,
+      label: textoClave(b.etiqueta, 60) || "Navegador"
+    });
+    if (r.status === 200) {
+      if (!esNuestra(env, r.d.license_key)) {
+        await polar(env, "/v1/customer-portal/license-keys/deactivate", {
+          key: k,
+          activation_id: r.d.id
+        });
+        return json({
+          estado: "invalida"
+        });
+      }
+      return json({
+        estado: "activa",
+        activacion: r.d.id,
+        vence: r.d.license_key && r.d.license_key.expires_at
+      });
+    }
+    if (r.status === 404 || r.status === 422) return json({
+      estado: "invalida"
+    });
+    if (r.status === 403) {
+      let lk0 = null;
+      try {
+        lk0 = await buscarClave(env, k);
+      } catch (e) {}
+      if (env.POLAR_BENEFICIO && lk0 && !esNuestra(env, lk0)) return json({
+        estado: "invalida"
+      });
+      const det = String(r.d.detail || "");
+      if (/expired/i.test(det)) {
+        const vence = lk0 && lk0.expires_at;
+        return json({
+          estado: "vencida",
+          vence: vence
+        });
+      }
+      if (/no longer active/i.test(det)) return json({
+        estado: "inactiva"
+      });
+      if (/limit/i.test(det)) {
+        const lk = lk0;
+        if (!lk) return json({
+          estado: "error"
+        }, 502);
+        const full = await polarOrg(env, "/v1/license-keys/" + encodeURIComponent(lk.id));
+        const lista = (full.activations || []).map(a => ({
+          id: a.id,
+          etiqueta: a.label,
+          fecha: a.created_at
+        }));
+        return json({
+          estado: "sin-lugar",
+          activaciones: lista
+        });
+      }
+    }
+    return json({
+      estado: "error"
+    }, 502);
+  }
+  if (!k || !act) return json({
+    ok: false,
+    vigente: false
+  });
+  if (accion === "validar") {
+    const r = await polar(env, "/v1/customer-portal/license-keys/validate", {
+      key: k,
+      activation_id: act
+    });
+    if (r.status === 200) {
+      const vence = r.d.expires_at || null;
+      const vigente = (r.d.status === undefined || r.d.status === "granted") && esNuestra(env, r.d);
+      return json({
+        vigente: vigente && !(vence && new Date(vence) <= new Date),
+        vence: vence
+      });
+    }
+    if (r.status === 404 || r.status === 422) return json({
+      vigente: false
+    });
+    return json({
+      error: "polar"
+    }, 502);
+  }
+  if (accion === "liberar") {
+    const r = await polar(env, "/v1/customer-portal/license-keys/deactivate", {
+      key: k,
+      activation_id: act
+    });
+    if (r.status === 204 || r.status === 200 || r.status === 404) return json({
+      ok: true
+    });
+    return json({
+      ok: false
+    }, 502);
+  }
+  return new Response(null, {
+    status: 404
+  });
+}
+
+const IDIOMAS = [ "es", "en", "pt", "fr", "de", "it", "nl", "pl", "cs", "sk", "sv", "tr", "ru", "uk", "hi", "id", "ja", "ko", "zh" ], DURS = [ 30, 60, 180 ];
+
+let tablaMeca = false;
+
+async function meca(req, env) {
+  const d = await leerJson(req);
+  if (!d) return json({
+    ok: false
+  }, 400);
+  const r = Number.isInteger(d.rango) && d.rango >= 0 && d.rango <= 10 ? d.rango : -1;
+  if (r < 0 || !IDIOMAS.includes(d.idioma) || !DURS.includes(d.dur)) return json({
+    ok: false
+  }, 400);
+  if (!await turnstileOk(env, d.token)) return json({
+    ok: false,
+    error: "verificacion"
+  }, 403);
+  if (!tablaMeca) {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS meca (idioma TEXT NOT NULL, dur INTEGER NOT NULL, rango INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (idioma, dur, rango))").run();
+    tablaMeca = true;
+  }
+  await env.DB.prepare("INSERT INTO meca (idioma, dur, rango, n) VALUES (?, ?, ?, 1) ON CONFLICT (idioma, dur, rango) DO UPDATE SET n = n + 1").bind(d.idioma, d.dur, r).run();
+  const filas = (await env.DB.prepare("SELECT rango, n FROM meca WHERE idioma = ? AND dur = ?").bind(d.idioma, d.dur).all()).results;
+  const barras = Array(11).fill(0);
+  filas.forEach(f => {
+    if (f.rango >= 0 && f.rango <= 10) barras[f.rango] = f.n;
+  });
+  return json({
+    ok: true,
+    barras: barras
+  });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    try {
+      if (url.pathname.startsWith("/admin")) return await admin(req, env);
+      if (url.pathname === "/api/config" && req.method === "GET") return json({
+        turnstile: env.TURNSTILE_SITIO || null,
+        comprar: env.POLAR_COMPRAR || null
+      });
+      if (url.pathname.startsWith("/api/")) {
+        if (req.method !== "POST" || !mismoSitio(req)) return new Response(null, {
+          status: 405
+        });
+        const mc = url.pathname.match(/^\/api\/clave\/(activar|validar|liberar)$/);
+        if (mc) return await clave(req, env, mc[1]);
+        if (!env.DB) return json({
+          ok: false,
+          error: "sin-base"
+        }, 503);
+        if (url.pathname === "/api/mensaje") return await mensaje(req, env);
+        if (url.pathname === "/api/contar") return await contar(req, env);
+        if (url.pathname === "/api/meca") return await meca(req, env);
+        return new Response(null, {
+          status: 404
+        });
+      }
+    } catch (e) {
+      return json({
+        ok: false,
+        error: "servidor"
+      }, 500);
+    }
+    const resp = await env.ASSETS.fetch(req);
+    if (!/^\/(vendor|fuentes|img)\//.test(url.pathname) && /(\/|\.html|\.css|\.js|\.mjs|\.json)$/.test(url.pathname)) {
+      const r = new Response(resp.body, resp);
+      r.headers.set("cache-control", "no-cache");
+      return r;
+    }
+    return resp;
+  }
+};

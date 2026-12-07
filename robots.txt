@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://verbo.thormakk.dev/sitemap.xml
