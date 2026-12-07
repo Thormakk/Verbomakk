@@ -101,3 +101,8 @@
 .nb-celdas span.on{background:var(--acento);border-color:var(--acento)}
 .nb-medida{font-size:13px;color:var(--sec);font-variant-numeric:tabular-nums}
 .nb-editor .t-p{font-size:.85em}.nb-editor .t-g{font-size:1.25em}.nb-editor .t-mg{font-size:1.55em}
+.desp[data-op="vel"] .desp-lista:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+.desp[data-op="vel"] .desp-lista li{padding:8px 0;text-align:center;border:1px solid var(--linea2);border-radius:6px;background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .2s,color .2s,background .2s}
+.desp[data-op="vel"] .desp-lista li::before,.desp[data-op="vel"] .desp-lista li[aria-selected="true"]::before{display:none}
+.desp[data-op="vel"] .desp-lista li:hover,.desp[data-op="vel"] .desp-lista li:focus{border-color:var(--acento);background:var(--hueco)}
+.desp[data-op="vel"] .desp-lista li[aria-selected="true"],.desp[data-op="vel"] .desp-lista li[aria-selected="true"]:hover{background:var(--acento);border-color:var(--acento);color:var(--hoja);font-weight:700}
