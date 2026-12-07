@@ -20,7 +20,7 @@ window.IM_DIC = {
   Parar: "Zastavit",
   Seguir: "Pokračovat",
   "Guardando…": "Ukládání…",
-  Negrita: "Tučně",
+  Negrita: "Tučné",
   Cursiva: "Kurzíva",
   Manuscrita: "Psací",
   Tachado: "Přeškrtnuté",
