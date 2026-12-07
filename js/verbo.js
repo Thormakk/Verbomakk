@@ -582,16 +582,54 @@
       bLeer.disabled = true;
       return;
     }
+    function calidad(v) {
+      var n = v.name;
+      if (/natural|neural/i.test(n)) return 0;
+      if (/^google/i.test(n) || /premium|enhanced|mejorada/i.test(n)) return 1;
+      return v.localService === false ? 2 : 3;
+    }
+    function codigo(v) {
+      var c = v.lang.toLowerCase().replace("_", "-").split("-")[0];
+      return c === "in" ? "id" : c === "cmn" ? "zh" : c;
+    }
+    function mostrar() {
+      caja.querySelector(".desp-valor").textContent = nombreVoz(voz);
+      caja.querySelectorAll("li").forEach(function(li) {
+        li.setAttribute("aria-selected", String(voces[+li.dataset.v] === voz));
+      });
+    }
+    function nombreVoz(v) {
+      var n = v.name.replace(/^(Microsoft|Google)\s+/, "");
+      return n + " · " + v.lang + (v.localService === false ? " · " + T("en línea") : "");
+    }
+    var detector = null;
+    function cargarDetector() {
+      if (detector) return;
+      detector = d.createElement("script");
+      detector.src = "/vendor/franc.min.js";
+      detector.async = true;
+      d.head.appendChild(detector);
+    }
+    ta.addEventListener("input", cargarDetector);
+    ta.addEventListener("focus", cargarDetector);
+    function vozDelTexto(t) {
+      if (!window.VB_idioma || !voz) return;
+      var l = window.VB_idioma(t, codigo(voz));
+      if (!l || l === codigo(voz)) return;
+      var c = voces.filter(function(v) {
+        return codigo(v) === l;
+      }).sort(function(x, y) {
+        return calidad(x) - calidad(y) || x.name.localeCompare(y.name);
+      });
+      if (c.length) {
+        voz = c[0];
+        mostrar();
+      }
+    }
     function armar() {
       voces = S.getVoices().slice();
       if (!voces.length) return;
       var pref = LANG.toLowerCase();
-      var calidad = function(v) {
-        var n = v.name;
-        if (/natural|neural/i.test(n)) return 0;
-        if (/^google/i.test(n) || /premium|enhanced|mejorada/i.test(n)) return 1;
-        return v.localService === false ? 2 : 3;
-      };
       var idioma = function(v) {
         return v.lang.toLowerCase().replace("_", "-").indexOf(pref) === 0 ? 0 : 1;
       };
@@ -606,10 +644,7 @@
         return v.name === guardada && !idioma(v);
       })[0] || voces[0];
       voz = elegida;
-      var nombre = function(v) {
-        var n = v.name.replace(/^(Microsoft|Google)\s+/, "");
-        return n + " · " + v.lang + (v.localService === false ? " · " + T("en línea") : "");
-      };
+      var nombre = nombreVoz;
       caja.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Voz") + '</span> <span class="desp-valor"></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" role="listbox" hidden data-no-traducir=""></ul>';
       var ul = caja.querySelector("ul");
       voces.forEach(function(v, i) {
@@ -737,6 +772,7 @@
         ta.focus();
         return;
       }
+      vozDelTexto(t);
       S.cancel();
       partes = trozos(t);
       idx = 0;
