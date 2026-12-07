@@ -98,7 +98,10 @@
       if (!panel.hidden && !panel.contains(e.target)) cerrarPanel();
     });
     d.addEventListener("keydown", function(e) {
-      if (e.key === "Escape" && !panel.hidden) cerrarPanel();
+      if (e.key === "Escape" && !panel.hidden) {
+        cerrarPanel();
+        botonHerr.focus();
+      }
     });
     function vaAOtra(a) {
       try {
