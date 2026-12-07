@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=28" rel="stylesheet"/>
-<link href="/css/generador.css?v=28" rel="stylesheet"/>
-<link href="/css/verbo.css?v=28" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=32" rel="stylesheet"/>
+<link href="/css/generador.css?v=32" rel="stylesheet"/>
+<link href="/css/verbo.css?v=32" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="verbo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("verbomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -75,7 +75,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <section aria-label="Тест на набор текста" class="gen vb-gen vb-meca"><div class="gen-datos"><div class="vb-meca-cab"><span class="vb-reloj" id="t-reloj">1:00</span><span class="vb-vivo" id="t-vivo"></span></div><div aria-hidden="true" class="vb-meca-texto" data-no-traducir="" id="t-texto"></div><div class="campo"><label for="t-entrada">Пишите здесь</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="t-entrada" rows="3" spellcheck="false"></textarea></div><div class="leido-acciones"><button id="t-reiniciar" type="button">Начать заново</button></div><div class="vb-meca-res" hidden="" id="t-res"><div class="vb-datos"><div class="vb-dato"><b id="t-ppm">0</b><span id="t-unidad">слова в минуту</span></div><div class="vb-dato"><b id="t-prec">0 %</b><span>Точность</span></div><div class="vb-dato"><b id="t-mejor">0</b><span>Лучший результат</span></div></div><div class="vb-grafico" hidden="" id="t-grafico"><p class="leido-tipo">Как пишут другие</p><p class="vb-supera" id="t-supera"></p><div class="vb-barras" id="t-barras"></div></div><div class="vb-ts" id="t-ts"></div></div></div></section>
 <aside aria-label="Реклама" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Рекламное пространство 1</small></div></aside>
 </div>
-<aside aria-label="Параметры" class="h-opciones"><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Длительность</span> <span class="desp-valor">1 минута</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 секунд</li><li aria-selected="true" data-v="60" role="option">1 минута</li><li aria-selected="false" data-v="180" role="option">3 минуты</li></ul></div><div class="desp" data-op="idioma" id="t-idiomas"></div><aside aria-label="Реклама" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Рекламное пространство 1</small></div></aside></aside>
+<aside aria-label="Параметры" class="h-opciones"><div class="desp" data-op="idioma" id="t-idiomas"></div><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Длительность</span> <span class="desp-valor">1 минута</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 секунд</li><li aria-selected="true" data-v="60" role="option">1 минута</li><li aria-selected="false" data-v="180" role="option">3 минуты</li></ul></div><aside aria-label="Реклама" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Рекламное пространство 1</small></div></aside></aside>
 <div class="h-resto"><section class="h-sec"><h2>Как это сделать</h2><ol><li>Выберите длительность и язык текста.</li><li>Начинайте печатать: часы начинаются с первой клавиши.</li><li>Когда время заканчивается, вы видите свою скорость, точность и лучший результат.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Спасибо, что пользуетесь Verbomakk. Помогло? <button data-ts="si" type="button">Да</button> · <button data-ts="no" type="button">Нет</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Частые вопросы</h2><details><summary>Как рассчитываются слова в минуту?</summary><p>Как и в стандартных тестах: каждые 5 символов считаются словом, поэтому длинные и короткие слова имеют одинаковый вес. Учитываются только хорошо написанные символы.</p></details><details><summary>А на китайском, японском или корейском?</summary><p>В этих языках он измеряется символами в минуту, что для них обычно.</p></details><details><summary>Сколько стоит хорошая скорость?</summary><p>Взрослый пишет в среднем около 40 слов в минуту. Более 60 — это уже быстро, а более 80 — профессиональный уровень.</p></details><details><summary>Где хранится мой лучший результат?</summary><p>Только в браузере. Если вы удаляете данные сайта, они будут удалены.</p></details><details><summary>Работает ли это на мобильных телефонах?</summary><p>Да, хотя с телефонной клавиатурой скорость обычно ниже, чем на компьютере.</p></details><details><summary>Что от моего теста скрывается?</summary><p>В счётчик добавляется только ваш диапазон скорости, а также язык и продолжительность. Ваше имя, текст или всё, что вас идентифицирует, не сохраняется.</p></details></section></div>
 </div></div>
 </main>
@@ -91,12 +91,12 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Также от Thormakk: <a data-no-traducir="" href="https://folio.thormakk.dev/ru/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/ru/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/ru/">Signomakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/ru/">Verbomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/ru/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/ru/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=28"></script>
-<script src="/js/i18n/ru.js?v=28"></script>
-<script src="/js/i18n.js?v=28"></script>
-<script src="/js/barra.js?v=28"></script>
-<script src="/js/comun.js?v=28"></script>
-<script src="/js/sitio.js?v=28"></script>
-<script src="/js/verbo.js?v=28"></script>
+<script src="/js/i18n/rutas.js?v=32"></script>
+<script src="/js/i18n/ru.js?v=32"></script>
+<script src="/js/i18n.js?v=32"></script>
+<script src="/js/barra.js?v=32"></script>
+<script src="/js/comun.js?v=32"></script>
+<script src="/js/sitio.js?v=32"></script>
+<script src="/js/verbo.js?v=32"></script>
 </body>
 </html>

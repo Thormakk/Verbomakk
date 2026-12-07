@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=28" rel="stylesheet"/>
-<link href="/css/generador.css?v=28" rel="stylesheet"/>
-<link href="/css/verbo.css?v=28" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=32" rel="stylesheet"/>
+<link href="/css/generador.css?v=32" rel="stylesheet"/>
+<link href="/css/verbo.css?v=32" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="verbo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("verbomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -75,7 +75,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <section aria-label="Test písania na stroji" class="gen vb-gen vb-meca"><div class="gen-datos"><div class="vb-meca-cab"><span class="vb-reloj" id="t-reloj">1:00</span><span class="vb-vivo" id="t-vivo"></span></div><div aria-hidden="true" class="vb-meca-texto" data-no-traducir="" id="t-texto"></div><div class="campo"><label for="t-entrada">Napíšte sem</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="t-entrada" rows="3" spellcheck="false"></textarea></div><div class="leido-acciones"><button id="t-reiniciar" type="button">Začať znova</button></div><div class="vb-meca-res" hidden="" id="t-res"><div class="vb-datos"><div class="vb-dato"><b id="t-ppm">0</b><span id="t-unidad">slov za minútu</span></div><div class="vb-dato"><b id="t-prec">0 %</b><span>Presnosť</span></div><div class="vb-dato"><b id="t-mejor">0</b><span>Najlepší výsledok</span></div></div><div class="vb-grafico" hidden="" id="t-grafico"><p class="leido-tipo">Ako píšu iní</p><p class="vb-supera" id="t-supera"></p><div class="vb-barras" id="t-barras"></div></div><div class="vb-ts" id="t-ts"></div></div></div></section>
 <aside aria-label="Reklama" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Reklamný priestor 1</small></div></aside>
 </div>
-<aside aria-label="Možnosti" class="h-opciones"><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Dĺžka</span> <span class="desp-valor">1 minúta</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 sekúnd</li><li aria-selected="true" data-v="60" role="option">1 minúta</li><li aria-selected="false" data-v="180" role="option">3 minúty</li></ul></div><div class="desp" data-op="idioma" id="t-idiomas"></div><aside aria-label="Reklama" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Reklamný priestor 1</small></div></aside></aside>
+<aside aria-label="Možnosti" class="h-opciones"><div class="desp" data-op="idioma" id="t-idiomas"></div><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Dĺžka</span> <span class="desp-valor">1 minúta</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 sekúnd</li><li aria-selected="true" data-v="60" role="option">1 minúta</li><li aria-selected="false" data-v="180" role="option">3 minúty</li></ul></div><aside aria-label="Reklama" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Reklamný priestor 1</small></div></aside></aside>
 <div class="h-resto"><section class="h-sec"><h2>Ako na to</h2><ol><li>Vyberte dĺžku a jazyk textu.</li><li>Začnite písať: hodiny začínajú prvým klávesom.</li><li>Keď čas vyprší, vidíte svoju rýchlosť, presnosť a najlepší výsledok.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Ďakujem, že používate Verbomakk. Pomohlo to? <button data-ts="si" type="button">Áno</button> · <button data-ts="no" type="button">Nie</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Časté otázky</h2><details><summary>Ako sa počítajú slová za minútu?</summary><p>Ako v štandardných testoch: každých 5 znakov sa počíta ako slovo, takže dlhé a krátke slová majú rovnakú váhu. Počítajú sa len dobre napísané znaky.</p></details><details><summary>A v čínštine, japončine alebo kórejčine?</summary><p>V týchto jazykoch sa meria v počte znakov za minútu, čo je u nich bežné.</p></details><details><summary>Aká je dobrá rýchlosť?</summary><p>Dospelý píše v priemere asi 40 slov za minútu. Viac ako 60 je už rýchlosť a viac ako 80 je profesionálna úroveň.</p></details><details><summary>Kde je uložený môj najlepší výsledok?</summary><p>Iba vo vašom prehliadači. Ak vymažete údaje stránky, sú vymazané.</p></details><details><summary>Funguje to na mobilných telefónoch?</summary><p>Áno, hoci s klávesnicou telefónu je rýchlosť zvyčajne nižšia ako na počítači.</p></details><details><summary>Čo je z môjho testu zatajené?</summary><p>Do počítadla sa pridá iba váš rozsah rýchlosti, spolu s jazykom a trvaním. Vaše meno, text alebo čokoľvek, čo vás identifikuje, sa neuloží.</p></details></section></div>
 </div></div>
 </main>
@@ -91,12 +91,12 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Aj od Thormakk: <a data-no-traducir="" href="https://folio.thormakk.dev/sk/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/sk/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/sk/">Signomakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/sk/">Verbomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/sk/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/sk/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=28"></script>
-<script src="/js/i18n/sk.js?v=28"></script>
-<script src="/js/i18n.js?v=28"></script>
-<script src="/js/barra.js?v=28"></script>
-<script src="/js/comun.js?v=28"></script>
-<script src="/js/sitio.js?v=28"></script>
-<script src="/js/verbo.js?v=28"></script>
+<script src="/js/i18n/rutas.js?v=32"></script>
+<script src="/js/i18n/sk.js?v=32"></script>
+<script src="/js/i18n.js?v=32"></script>
+<script src="/js/barra.js?v=32"></script>
+<script src="/js/comun.js?v=32"></script>
+<script src="/js/sitio.js?v=32"></script>
+<script src="/js/verbo.js?v=32"></script>
 </body>
 </html>

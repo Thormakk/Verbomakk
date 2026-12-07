@@ -324,6 +324,7 @@
       passive: true
     });
     window.addEventListener("resize", medir);
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(cab);
     medir();
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(medir);
   })();

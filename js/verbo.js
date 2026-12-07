@@ -1012,13 +1012,21 @@
     marco.appendChild(caja);
     var idioma = NOMBRES[LANG] ? LANG : "en", ent = $("t-entrada"), reloj = $("t-reloj"), vivo = $("t-vivo"), res = $("t-res");
     var cj = $("t-idiomas");
-    cj.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Idioma del texto") + '</span> <span class="desp-valor" data-no-traducir=""></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" role="listbox" hidden data-no-traducir="">' + ORDEN.map(function(l) {
-      return '<li role="option" data-v="' + l + '" aria-selected="' + (l === idioma) + '">' + NOMBRES[l] + "</li>";
-    }).join("") + "</ul>";
+    cj.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Idioma del texto") + '</span> <span class="desp-valor" data-no-traducir=""></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' + '<div class="desp-lista vp vp-solo" role="listbox" hidden data-no-traducir=""><div class="vp-idiomas">' + ORDEN.map(function(l) {
+      return '<button type="button" class="vp-idioma" role="option" data-v="' + l + '" aria-selected="' + (l === idioma) + '">' + '<img src="/img/banderas/' + l + '.svg" alt="" width="22" height="22" loading="lazy"><span>' + (l === "id" ? "Indonesia" : NOMBRES[l]) + "</span></button>";
+    }).join("");
     cj.querySelector(".desp-valor").textContent = NOMBRES[idioma];
-    Signo.desp(cj, function(v) {
-      idioma = v;
-      preparar();
+    Signo.desp(cj, function() {});
+    cj.addEventListener("click", function(e) {
+      var b = e.target.closest(".vp-idioma");
+      if (b) {
+        idioma = b.dataset.v;
+        cj.querySelector(".desp-valor").textContent = NOMBRES[idioma];
+        [].forEach.call(cj.querySelectorAll(".vp-idioma"), function(x) {
+          x.setAttribute("aria-selected", String(x === b));
+        });
+        preparar();
+      } else if (e.target.closest(".vp")) e.stopPropagation();
     });
     var CPM = function() {
       return idioma === "zh" || idioma === "ja" || idioma === "ko";

@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=28" rel="stylesheet"/>
-<link href="/css/generador.css?v=28" rel="stylesheet"/>
-<link href="/css/verbo.css?v=28" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=32" rel="stylesheet"/>
+<link href="/css/generador.css?v=32" rel="stylesheet"/>
+<link href="/css/verbo.css?v=32" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="verbo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("verbomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -75,7 +75,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <section aria-label="打字测试" class="gen vb-gen vb-meca"><div class="gen-datos"><div class="vb-meca-cab"><span class="vb-reloj" id="t-reloj">1:00</span><span class="vb-vivo" id="t-vivo"></span></div><div aria-hidden="true" class="vb-meca-texto" data-no-traducir="" id="t-texto"></div><div class="campo"><label for="t-entrada">在这里写</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="t-entrada" rows="3" spellcheck="false"></textarea></div><div class="leido-acciones"><button id="t-reiniciar" type="button">重新开始</button></div><div class="vb-meca-res" hidden="" id="t-res"><div class="vb-datos"><div class="vb-dato"><b id="t-ppm">0</b><span id="t-unidad">每分钟字数</span></div><div class="vb-dato"><b id="t-prec">0 %</b><span>准确率</span></div><div class="vb-dato"><b id="t-mejor">0</b><span>个人最佳</span></div></div><div class="vb-grafico" hidden="" id="t-grafico"><p class="leido-tipo">别人如何写作</p><p class="vb-supera" id="t-supera"></p><div class="vb-barras" id="t-barras"></div></div><div class="vb-ts" id="t-ts"></div></div></div></section>
 <aside aria-label="广告" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>广告位 1</small></div></aside>
 </div>
-<aside aria-label="选项" class="h-opciones"><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">时长</span> <span class="desp-valor">1 分钟</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30秒</li><li aria-selected="true" data-v="60" role="option">1 分钟</li><li aria-selected="false" data-v="180" role="option">3分钟</li></ul></div><div class="desp" data-op="idioma" id="t-idiomas"></div><aside aria-label="广告" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>广告位 1</small></div></aside></aside>
+<aside aria-label="选项" class="h-opciones"><div class="desp" data-op="idioma" id="t-idiomas"></div><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">时长</span> <span class="desp-valor">1 分钟</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30秒</li><li aria-selected="true" data-v="60" role="option">1 分钟</li><li aria-selected="false" data-v="180" role="option">3分钟</li></ul></div><aside aria-label="广告" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>广告位 1</small></div></aside></aside>
 <div class="h-resto"><section class="h-sec"><h2>操作步骤</h2><ol><li>选择文本的时长和语言。</li><li>开始输入：时钟从第一个键开始。</li><li>当时间耗尽时，你会看到自己的速度、准确度以及最佳成绩。</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>感谢你使用 Verbomakk。有帮助吗？ <button data-ts="si" type="button">是</button> · <button data-ts="no" type="button">否</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>常见问题</h2><details><summary>每分钟字数是如何计算的？</summary><p>就像标准测试一样：每5个字符算一个单词，所以长单词和短单词的权重相等。只有写得好的字符才算。</p></details><details><summary>那用中文、日文还是韩文呢？</summary><p>在这些语言中，它是以每分钟字符数来衡量的，这对它们来说很常见。</p></details><details><summary>多少钱才算是好速度？</summary><p>成年人平均每分钟写40字左右。超过60字已经算快了，超过80字则是专业水平。</p></details><details><summary>我的最佳结果存储在哪里？</summary><p>仅在浏览器中。如果你删除网站数据，它也会被删除。</p></details><details><summary>它能在手机上工作吗？</summary><p>是的，不过用手机键盘的速度通常比电脑慢。</p></details><details><summary>我的测试中会保留哪些内容？</summary><p>只有你的速度范围会被添加到计数器中，同时还会加上语言和持续时间。你的名字、文字或任何能识别你的信息都不会被保存。</p></details></section></div>
 </div></div>
 </main>
@@ -91,12 +91,12 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk 的其他应用: <a data-no-traducir="" href="https://folio.thormakk.dev/zh/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/zh/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/zh/">Signomakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/zh/">Verbomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/zh/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/zh/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=28"></script>
-<script src="/js/i18n/zh.js?v=28"></script>
-<script src="/js/i18n.js?v=28"></script>
-<script src="/js/barra.js?v=28"></script>
-<script src="/js/comun.js?v=28"></script>
-<script src="/js/sitio.js?v=28"></script>
-<script src="/js/verbo.js?v=28"></script>
+<script src="/js/i18n/rutas.js?v=32"></script>
+<script src="/js/i18n/zh.js?v=32"></script>
+<script src="/js/i18n.js?v=32"></script>
+<script src="/js/barra.js?v=32"></script>
+<script src="/js/comun.js?v=32"></script>
+<script src="/js/sitio.js?v=32"></script>
+<script src="/js/verbo.js?v=32"></script>
 </body>
 </html>

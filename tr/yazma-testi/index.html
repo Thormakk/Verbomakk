@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=28" rel="stylesheet"/>
-<link href="/css/generador.css?v=28" rel="stylesheet"/>
-<link href="/css/verbo.css?v=28" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=32" rel="stylesheet"/>
+<link href="/css/generador.css?v=32" rel="stylesheet"/>
+<link href="/css/verbo.css?v=32" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="verbo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("verbomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -75,7 +75,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <section aria-label="Yazma testi" class="gen vb-gen vb-meca"><div class="gen-datos"><div class="vb-meca-cab"><span class="vb-reloj" id="t-reloj">1:00</span><span class="vb-vivo" id="t-vivo"></span></div><div aria-hidden="true" class="vb-meca-texto" data-no-traducir="" id="t-texto"></div><div class="campo"><label for="t-entrada">Buraya yaz</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="t-entrada" rows="3" spellcheck="false"></textarea></div><div class="leido-acciones"><button id="t-reiniciar" type="button">Yeniden başla</button></div><div class="vb-meca-res" hidden="" id="t-res"><div class="vb-datos"><div class="vb-dato"><b id="t-ppm">0</b><span id="t-unidad">dakikadaki kelime</span></div><div class="vb-dato"><b id="t-prec">0 %</b><span>Doğruluk</span></div><div class="vb-dato"><b id="t-mejor">0</b><span>En iyi skor</span></div></div><div class="vb-grafico" hidden="" id="t-grafico"><p class="leido-tipo">Başkaları nasıl yazıyor</p><p class="vb-supera" id="t-supera"></p><div class="vb-barras" id="t-barras"></div></div><div class="vb-ts" id="t-ts"></div></div></div></section>
 <aside aria-label="Reklam" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Reklam alanı 1</small></div></aside>
 </div>
-<aside aria-label="Seçenekler" class="h-opciones"><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Süre</span> <span class="desp-valor">1 dakika</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 saniye</li><li aria-selected="true" data-v="60" role="option">1 dakika</li><li aria-selected="false" data-v="180" role="option">3 dakika</li></ul></div><div class="desp" data-op="idioma" id="t-idiomas"></div><aside aria-label="Reklam" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Reklam alanı 1</small></div></aside></aside>
+<aside aria-label="Seçenekler" class="h-opciones"><div class="desp" data-op="idioma" id="t-idiomas"></div><div class="desp" data-op="dur"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Süre</span> <span class="desp-valor">1 dakika</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="30" role="option">30 saniye</li><li aria-selected="true" data-v="60" role="option">1 dakika</li><li aria-selected="false" data-v="180" role="option">3 dakika</li></ul></div><aside aria-label="Reklam" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Reklam alanı 1</small></div></aside></aside>
 <div class="h-resto"><section class="h-sec"><h2>Nasıl yapılır</h2><ol><li>Metnin süresini ve dilini seçin.</li><li>Yazmaya başlayın: saat ilk tuşla başlar.</li><li>Zaman dolduğunda, hızını, isabetini ve en iyi sonucunu görürsün.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Kullandığınız için teşekkürler Verbomakk. Yardımcı oldu mu? <button data-ts="si" type="button">Evet</button> · <button data-ts="no" type="button">Hayır</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Sık sorulan sorular</h2><details><summary>Dakikadaki kelimeler nasıl hesaplanır?</summary><p>Standart testlerde olduğu gibi: her 5 karakter bir kelime olarak sayılır, bu yüzden uzun ve kısa kelimeler eşit ağırlıktadır. Sadece iyi yazılmış karakterler sayılır.</p></details><details><summary>Ve Çince, Japonca ya da Korece?</summary><p>Bu dillerde, onlar için olağan olan karakter dakikası cinsinden ölçülür.</p></details><details><summary>İyi bir hız ne kadardır?</summary><p>Bir yetişkin dakikada ortalama 40 kelime yazar. 60'tan fazla kelime zaten hızlıdır ve 80'den fazlası profesyonel seviyededir.</p></details><details><summary>En iyi sonucu nerede saklıyorum?</summary><p>Sadece tarayıcınızda. Site verilerini silerseniz, silinir.</p></details><details><summary>Cep telefonlarında çalışıyor mu?</summary><p>Evet, ancak telefon klavyesinde hız genellikle bilgisayardakinden daha düşüktür.</p></details><details><summary>Testimden neler saklanıyor?</summary><p>Sayaca sadece hız aralığınız, dil ve süre eklenir. Adınız, metniniz veya sizi tanımlayan herhangi bir şey kaydedilmez.</p></details></section></div>
 </div></div>
 </main>
@@ -91,12 +91,12 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk'tan ayrıca: <a data-no-traducir="" href="https://folio.thormakk.dev/tr/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/tr/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/tr/">Signomakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/tr/">Verbomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/tr/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/tr/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=28"></script>
-<script src="/js/i18n/tr.js?v=28"></script>
-<script src="/js/i18n.js?v=28"></script>
-<script src="/js/barra.js?v=28"></script>
-<script src="/js/comun.js?v=28"></script>
-<script src="/js/sitio.js?v=28"></script>
-<script src="/js/verbo.js?v=28"></script>
+<script src="/js/i18n/rutas.js?v=32"></script>
+<script src="/js/i18n/tr.js?v=32"></script>
+<script src="/js/i18n.js?v=32"></script>
+<script src="/js/barra.js?v=32"></script>
+<script src="/js/comun.js?v=32"></script>
+<script src="/js/sitio.js?v=32"></script>
+<script src="/js/verbo.js?v=32"></script>
 </body>
 </html>
