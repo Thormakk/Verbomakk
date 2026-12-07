@@ -115,7 +115,7 @@
 .vp-idioma:hover,.vp-voz:hover{border-color:var(--acento);background:var(--hueco)}
 .vp-idioma.on{border-color:var(--acento);color:var(--acento);font-weight:600}
 .vp-voces{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)}
-.vp-voz{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 14px}
+.vp-voz{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;padding:7px 14px}
 .vp-voz small{font-size:11px;opacity:.75}
 .vp-voz[aria-selected="true"],.vp-voz[aria-selected="true"]:hover{background:var(--acento);border-color:var(--acento);color:var(--hoja);font-weight:700}
 .vp-idioma small{font-size:10px;opacity:.7;margin-left:4px;letter-spacing:.02em}
