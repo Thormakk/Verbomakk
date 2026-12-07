@@ -34,7 +34,46 @@
   function mostrar(l, si) {
     if (S.mostrarLista) S.mostrarLista(l, si); else l.hidden = !si;
   }
+  var DUR_E = 460, RES_E = "linear(0.000 0.0%, 0.057 4.2%, 0.179 8.3%, 0.319 12.5%, 0.453 16.7%, 0.571 20.8%, 0.669 25.0%, 0.748 29.2%, 0.811 33.3%, 0.859 37.5%, 0.895 41.7%, 0.923 45.8%, 0.944 50.0%, 0.959 54.2%, 0.970 58.3%, 0.979 62.5%, 0.985 66.7%, 0.989 70.8%, 0.992 75.0%, 0.994 79.2%, 0.996 83.3%, 0.997 87.5%, 0.998 91.7%, 0.999 95.8%, 1 100%)";
+  if (!(window.CSS && CSS.supports && CSS.supports("transition-timing-function", RES_E))) RES_E = "cubic-bezier(.22,.8,.25,1)";
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) DUR_E = 0;
+  var empujado = null, ESPACIO_BARRA = 14;
+  function altoDe(ul) {
+    var vis = ul.style.visibility, oculto = ul.hidden;
+    ul.style.visibility = "hidden";
+    ul.hidden = false;
+    var h = ul.offsetHeight;
+    ul.hidden = oculto;
+    ul.style.visibility = vis;
+    return h;
+  }
+  function tapariaAnuncio(boton, ul) {
+    var h = altoDe(ul), r = boton.getBoundingClientRect(), top = r.bottom, bot = top + h;
+    return Array.prototype.some.call(d.querySelectorAll('.anuncio, [aria-label="Publicidad"]'), function(an) {
+      if (!an.offsetParent) return false;
+      var q = an.getBoundingClientRect();
+      return q.width > 0 && q.left < r.right && q.right > r.left && q.top < bot && q.bottom > top;
+    });
+  }
+  function empujarSiHaceFalta(dp, boton, ul) {
+    var bloque = dp.closest(".h-opciones");
+    if (!bloque) return;
+    var cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
+    var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA;
+    var falta = techo - (boton.getBoundingClientRect().top - altoDe(ul));
+    if (falta <= 0) return;
+    bloque.style.transition = "transform " + DUR_E + "ms " + RES_E;
+    bloque.style.transform = "translateY(" + Math.ceil(falta) + "px)";
+    empujado = bloque;
+  }
+  function soltarEmpuje() {
+    if (empujado) {
+      empujado.style.transform = "";
+      empujado = null;
+    }
+  }
   function cerrarTodas(salvo) {
+    if (!salvo) soltarEmpuje();
     d.querySelectorAll(".desp-lista").forEach(function(l) {
       if (l !== salvo && !l.hidden) mostrar(l, false);
     });
@@ -51,6 +90,11 @@
       ev.stopPropagation();
       var abrir = lista.hidden;
       cerrarTodas(lista);
+      soltarEmpuje();
+      if (abrir) {
+        dp.classList.toggle("arriba", tapariaAnuncio(boton, lista));
+        if (dp.classList.contains("arriba")) empujarSiHaceFalta(dp, boton, lista);
+      }
       mostrar(lista, abrir);
       boton.setAttribute("aria-expanded", String(abrir));
     });
