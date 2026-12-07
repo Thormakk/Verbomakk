@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=4" rel="stylesheet"/>
-<link href="/css/generador.css?v=4" rel="stylesheet"/>
-<link href="/css/verbo.css?v=4" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=5" rel="stylesheet"/>
+<link href="/css/generador.css?v=5" rel="stylesheet"/>
+<link href="/css/verbo.css?v=5" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="verbo.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("verbomakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -72,7 +72,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>Tradutor de Morse</h1><span></span></div>
 <p class="bajada">Digite texto e veja em pontos e traços, ou cole código Morse e veja como texto. Você pode ouvi-lo com bipes, ver ele piscar como uma luz e baixá-lo como áudio.</p></header>
 <div class="h-principal">
-<section aria-label="Tradutor" class="gen vb-gen vb-doble"><div class="gen-datos"><div class="campo"><label for="m-a">Texto</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="m-a" rows="6" spellcheck="false"></textarea></div><div class="campo"><label for="m-b">Código Morse</label><textarea autocapitalize="off" autocomplete="off" class="vb-area vb-mono" id="m-b" rows="6" spellcheck="false"></textarea></div><p class="gen-aviso" hidden="" id="m-error" role="alert"></p><div class="leido-acciones"><button class="boton-principal" id="m-escuchar" type="button">Ouvir</button><button id="m-luz" type="button">Luz</button><button id="m-audio" type="button">Baixar áudio</button><button id="m-copiar" type="button">Copiar</button><button id="m-borrar" type="button">Excluir</button></div></div></section><div aria-hidden="true" class="vb-luz" hidden="" id="m-foco"></div>
+<section aria-label="Tradutor" class="gen vb-gen vb-doble"><div class="gen-datos"><div class="campo"><label for="m-a">Texto</label><textarea autocapitalize="off" autocomplete="off" class="vb-area" id="m-a" rows="6" spellcheck="false"></textarea></div><div class="campo"><label for="m-b">Código Morse</label><textarea autocapitalize="off" autocomplete="off" class="vb-area vb-mono" id="m-b" rows="6" spellcheck="false"></textarea></div><p class="gen-aviso" hidden="" id="m-error" role="alert"></p><div class="leido-acciones"><button class="boton-principal" id="m-escuchar" type="button">Ouvir</button><button id="m-luz" type="button">Luz</button><button id="m-audio" type="button">Baixar áudio</button><button id="m-copiar" type="button">Copiar</button><button id="m-borrar" type="button">Limpar</button></div></div></section><div aria-hidden="true" class="vb-luz" hidden="" id="m-foco"></div>
 <aside aria-label="Publicidade" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Espaço de anúncios 1</small></div></aside>
 </div>
 <aside aria-label="Opções" class="h-opciones"><div class="desp" data-op="wpm"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Velocidade</span> <span class="desp-valor">20 palavras por minuto</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="5" role="option">5 palavras por minuto</li><li aria-selected="false" data-v="10" role="option">10 palavras por minuto</li><li aria-selected="false" data-v="15" role="option">15 palavras por minuto</li><li aria-selected="true" data-v="20" role="option">20 palavras por minuto</li><li aria-selected="false" data-v="25" role="option">25 palavras por minuto</li><li aria-selected="false" data-v="30" role="option">30 palavras por minuto</li><li aria-selected="false" data-v="40" role="option">40 palavras por minuto</li></ul></div><div class="desp" data-op="tono"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Tom</span> <span class="desp-valor">Médio</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="false" data-v="500" role="option">Grave</li><li aria-selected="true" data-v="650" role="option">Médio</li><li aria-selected="false" data-v="800" role="option">Agudo</li></ul></div><div class="desp" data-op="codigo"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">Código</span> <span class="desp-valor">De acordo com a linguagem do texto</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="auto" role="option">De acordo com a linguagem do texto</li><li aria-selected="false" data-v="int" role="option">Internacional</li><li aria-selected="false" data-v="cir" role="option">Cirílico (russo e ucraniano)</li><li aria-selected="false" data-v="wabun" role="option">Wabun (japonês)</li><li aria-selected="false" data-v="ko" role="option">Coreano</li></ul></div><aside aria-label="Publicidade" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Espaço de anúncios 1</small></div></aside></aside>
@@ -91,12 +91,12 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Também da Thormakk: <a data-no-traducir="" href="https://signo.thormakk.dev/pt/">Signomakk</a> · <a data-no-traducir="" href="https://folio.thormakk.dev/pt/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/pt/">Imagomakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/pt/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/pt/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=4"></script>
-<script src="/js/i18n/pt.js?v=4"></script>
-<script src="/js/i18n.js?v=4"></script>
-<script src="/js/barra.js?v=4"></script>
-<script src="/js/comun.js?v=4"></script>
-<script src="/js/sitio.js?v=4"></script>
-<script src="/js/verbo.js?v=4"></script>
+<script src="/js/i18n/rutas.js?v=5"></script>
+<script src="/js/i18n/pt.js?v=5"></script>
+<script src="/js/i18n.js?v=5"></script>
+<script src="/js/barra.js?v=5"></script>
+<script src="/js/comun.js?v=5"></script>
+<script src="/js/sitio.js?v=5"></script>
+<script src="/js/verbo.js?v=5"></script>
 </body>
 </html>
