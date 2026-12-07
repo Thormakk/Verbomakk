@@ -34,7 +34,9 @@
 .vb-meca-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .vb-reloj{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
 .vb-vivo{font-size:14px;color:var(--sec);font-variant-numeric:tabular-nums}
-.vb-meca-texto{font-size:21px;line-height:1.75;color:var(--sec);padding:16px 18px;border:1px solid var(--linea);border-radius:6px;background:var(--bg);max-height:190px;overflow:hidden;position:relative;overflow-wrap:anywhere;user-select:none}
+.vb-meca-texto{font-size:21px;line-height:1.75;color:var(--sec);padding:14px 18px;border:1px solid var(--linea);border-radius:6px;background:var(--bg);overflow-wrap:anywhere;user-select:none}
+.vb-meca-lineas{position:relative;height:5.25em;overflow:hidden}
+@media (max-width:600px){.vb-meca-texto{font-size:18px}}
 .vb-meca-texto span.b{color:var(--tx)}
 .vb-meca-texto span.m{color:#B3261E;background:rgba(179,38,30,.12);border-radius:2px}
 [data-tema="tinta"] .vb-meca-texto span.m{color:#FF8A80;background:rgba(255,138,128,.14)}

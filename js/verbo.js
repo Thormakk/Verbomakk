@@ -837,7 +837,10 @@
       zh: "中文"
     };
     var ORDEN = [ "id", "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "sk", "sv", "tr", "ru", "uk", "hi", "zh", "ja", "ko" ];
-    var idioma = NOMBRES[LANG] ? LANG : "en", ent = $("t-entrada"), caja = $("t-texto"), reloj = $("t-reloj"), vivo = $("t-vivo"), res = $("t-res");
+    var marco = $("t-texto"), caja = d.createElement("div");
+    caja.className = "vb-meca-lineas";
+    marco.appendChild(caja);
+    var idioma = NOMBRES[LANG] ? LANG : "en", ent = $("t-entrada"), reloj = $("t-reloj"), vivo = $("t-vivo"), res = $("t-res");
     var cj = $("t-idiomas");
     cj.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Idioma del texto") + '</span> <span class="desp-valor" data-no-traducir=""></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" role="listbox" hidden data-no-traducir="">' + ORDEN.map(function(l) {
       return '<li role="option" data-v="' + l + '" aria-selected="' + (l === idioma) + '">' + NOMBRES[l] + "</li>";
@@ -891,7 +894,7 @@
       ent.value = "";
       ent.disabled = true;
       res.hidden = true;
-      caja.classList.remove("listo");
+      marco.classList.remove("listo");
       vivo.textContent = "";
       reloj.textContent = mmss(dur());
       cargar().then(function(tx) {
@@ -926,8 +929,8 @@
       }
       var cur = spans[Math.min(e.length, spans.length - 1)];
       if (cur) {
-        var top = cur.offsetTop - caja.offsetTop;
-        if (top > caja.scrollTop + caja.clientHeight * .55 || top < caja.scrollTop) caja.scrollTop = Math.max(0, top - caja.clientHeight * .3);
+        var lh = parseFloat(getComputedStyle(caja).lineHeight) || 36, top = cur.offsetTop, n = Math.round(top / lh);
+        caja.scrollTop = Math.max(0, n - 1) * lh;
       }
       return {
         bien: bien,
@@ -963,7 +966,7 @@
       terminado = true;
       clearInterval(timer);
       ent.disabled = true;
-      caja.classList.add("listo");
+      marco.classList.add("listo");
       var pas = Math.min(dur(), (performance.now() - inicio) / 1e3), r = marcar(), v = velocidad(r.bien, pas), prec = r.total ? Math.round(r.bien / r.total * 100) : 0;
       reloj.textContent = mmss(0);
       vivo.textContent = "";
