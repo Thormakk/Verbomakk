@@ -586,12 +586,24 @@
       voces = S.getVoices().slice();
       if (!voces.length) return;
       var pref = LANG.toLowerCase();
+      var calidad = function(v) {
+        var n = v.name;
+        if (/natural|neural/i.test(n)) return 0;
+        if (/^google/i.test(n) || /premium|enhanced|mejorada/i.test(n)) return 1;
+        return v.localService === false ? 2 : 3;
+      };
+      var idioma = function(v) {
+        return v.lang.toLowerCase().replace("_", "-").indexOf(pref) === 0 ? 0 : 1;
+      };
       voces.sort(function(x, y) {
-        var a1 = x.lang.toLowerCase().indexOf(pref) === 0 ? 0 : 1, b1 = y.lang.toLowerCase().indexOf(pref) === 0 ? 0 : 1;
-        return a1 - b1 || x.lang.localeCompare(y.lang) || x.name.localeCompare(y.name);
+        return idioma(x) - idioma(y) || (idioma(x) ? x.lang.localeCompare(y.lang) : 0) || calidad(x) - calidad(y) || x.name.localeCompare(y.name);
       });
+      var guardada = null;
+      try {
+        guardada = localStorage.getItem("vb-voz");
+      } catch (e) {}
       var elegida = voz && voces.indexOf(voz) >= 0 ? voz : voces.filter(function(v) {
-        return v.lang.toLowerCase().indexOf(pref) === 0 && v.default;
+        return v.name === guardada && !idioma(v);
       })[0] || voces[0];
       voz = elegida;
       var nombre = function(v) {
@@ -611,6 +623,9 @@
       caja.querySelector(".desp-valor").textContent = nombre(voz);
       Signo.desp(caja, function(i) {
         voz = voces[+i];
+        try {
+          localStorage.setItem("vb-voz", voz.name);
+        } catch (e) {}
       });
       if (!voces.some(function(v) {
         return v.lang.toLowerCase().indexOf(pref) === 0;

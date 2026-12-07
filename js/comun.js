@@ -7,7 +7,7 @@
     var t = raiz.dataset.tema === "tinta" ? "papel" : "tinta";
     raiz.dataset.tema = t;
     try {
-      localStorage.setItem("signomakk-tema", t);
+      localStorage.setItem("verbomakk-tema", t);
     } catch (e) {}
   });
   S.FRENTES = [ [ "Tinta", "#2A2723" ], [ "Negro", "#000000" ], [ "Ámbar", "#8A4F0C" ], [ "Azul", "#1F3A5F" ], [ "Verde", "#25503A" ], [ "Bordó", "#6E1E2B" ], [ "Violeta", "#4A2E6B" ] ];
