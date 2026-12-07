@@ -47,12 +47,22 @@
     ul.style.visibility = vis;
     return h;
   }
-  function tapariaAnuncio(boton, ul) {
+  function tapariaAnuncio(boton, ul, haciaArriba, corrido) {
     var h = altoDe(ul), r = boton.getBoundingClientRect(), top = r.bottom, bot = top + h;
+    if (haciaArriba) {
+      bot = r.top + (corrido || 0);
+      top = bot - h;
+    }
+    var vis = ul.style.visibility, oculto = ul.hidden;
+    ul.style.visibility = "hidden";
+    ul.hidden = false;
+    var rl = ul.getBoundingClientRect(), izq = Math.min(r.left, rl.left), der = Math.max(r.right, rl.right);
+    ul.hidden = oculto;
+    ul.style.visibility = vis;
     return Array.prototype.some.call(d.querySelectorAll('.anuncio, [aria-label="Publicidad"]'), function(an) {
       if (!an.offsetParent) return false;
       var q = an.getBoundingClientRect();
-      return q.width > 0 && q.left < r.right && q.right > r.left && q.top - CERCA < bot && q.bottom + CERCA > top;
+      return q.width > 0 && q.left < der && q.right > izq && q.top - CERCA < bot && q.bottom + CERCA > top;
     });
   }
   function filaHaciaArriba(dp) {
@@ -68,18 +78,38 @@
     var cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
     var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA;
     var falta = techo - (boton.getBoundingClientRect().top - altoDe(ul));
-    if (falta <= 0) return;
+    if (falta <= 0) return 0;
     if (!bloque) {
       var conBarra = (cab ? cab.offsetHeight : 0) + ESPACIO_BARRA - (boton.getBoundingClientRect().top - altoDe(ul));
       window.scrollBy({
         top: -Math.ceil(Math.max(falta, conBarra)),
         behavior: DUR_E ? "smooth" : "auto"
       });
-      return;
+      return 0;
     }
     bloque.style.transition = "transform " + DUR_E + "ms " + RES_E;
     bloque.style.transform = "translateY(" + Math.ceil(falta) + "px)";
     empujado = bloque;
+    return Math.ceil(falta);
+  }
+  function ubicar(dp, boton, lista, reintentar) {
+    dp.classList.toggle("arriba", filaHaciaArriba(dp));
+    if (!dp.classList.contains("arriba")) return;
+    var bloque = dp.closest(".h-opciones"), cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
+    var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA, falta = Math.max(0, Math.ceil(techo - (boton.getBoundingClientRect().top - altoDe(lista))));
+    if (tapariaAnuncio(boton, lista, true, bloque ? falta : 0) && reintentar && window.scrollY > 0) {
+      lista.style.visibility = "hidden";
+      window.scrollTo({
+        top: 0,
+        behavior: DUR_E ? "smooth" : "auto"
+      });
+      setTimeout(function() {
+        ubicar(dp, boton, lista, false);
+        lista.style.visibility = "";
+      }, DUR_E ? 520 : 0);
+      return;
+    }
+    empujarSiHaceFalta(dp, boton, lista);
   }
   function soltarEmpuje() {
     if (empujado) {
@@ -107,10 +137,7 @@
       var abrir = lista.hidden;
       cerrarTodas(lista);
       soltarEmpuje();
-      if (abrir) {
-        dp.classList.toggle("arriba", filaHaciaArriba(dp));
-        if (dp.classList.contains("arriba")) empujarSiHaceFalta(dp, boton, lista);
-      }
+      if (abrir) ubicar(dp, boton, lista, true);
       mostrar(lista, abrir);
       boton.setAttribute("aria-expanded", String(abrir));
     });

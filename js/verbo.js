@@ -593,11 +593,121 @@
       return c === "in" ? "id" : c === "cmn" ? "zh" : c;
     }
     function mostrar() {
-      caja.querySelector(".desp-valor").textContent = nombreVoz(voz);
-      caja.querySelectorAll("li").forEach(function(li) {
-        li.setAttribute("aria-selected", String(voces[+li.dataset.v] === voz));
+      caja.querySelector(".desp-valor").textContent = vozCorta(voz) + " · " + idiomaCorto(voz.lang);
+      marcado = clave(voz.lang);
+      armarPanel();
+    }
+    function vozCorta(v) {
+      var n = v.name.replace(/^(Microsoft|Google|Apple)\s+/i, "").replace(/\s*[-–(].*$/, "").replace(/\s+Online.*$/i, "").trim();
+      if (/^google/i.test(v.name)) n = "Google";
+      return n || v.name;
+    }
+    function clave(l) {
+      return l.replace("_", "-");
+    }
+    function region(l) {
+      var p = clave(l).split("-");
+      return p[1] ? p[1].toUpperCase() : "";
+    }
+    function idiomaCorto(l) {
+      var c = codigo({
+        lang: l
+      }), nom = c;
+      try {
+        nom = new Intl.DisplayNames([ c ], {
+          type: "language"
+        }).of(c) || c;
+      } catch (e) {}
+      nom = nom.charAt(0).toLocaleUpperCase(c) + nom.slice(1);
+      var mismas = voces.filter(function(v) {
+        return codigo(v) === c;
+      }).map(function(v) {
+        return region(v.lang);
+      });
+      var varias = mismas.filter(function(r, k) {
+        return mismas.indexOf(r) === k;
+      }).length > 1;
+      return varias && region(l) ? nom + " · " + region(l) : nom;
+    }
+    function bandera(l) {
+      var r = region(l).toLowerCase();
+      return r ? "/img/paises/" + r + ".svg" : "/img/banderas/" + codigo({
+        lang: l
+      }) + ".svg";
+    }
+    var marcado = "";
+    function armarPanel() {
+      var panel = caja.querySelector(".vp");
+      if (!panel) return;
+      var grupos = [], vistos = {};
+      voces.forEach(function(v) {
+        var k = clave(v.lang);
+        if (!vistos[k]) {
+          vistos[k] = 1;
+          grupos.push(k);
+        }
+      });
+      if (!marcado || !vistos[marcado]) marcado = clave(voz.lang);
+      var gi = panel.querySelector(".vp-idiomas"), gv = panel.querySelector(".vp-voces");
+      gi.innerHTML = "";
+      gv.innerHTML = "";
+      grupos.forEach(function(k) {
+        var b = d.createElement("button");
+        b.type = "button";
+        b.className = "vp-idioma";
+        b.dataset.k = k;
+        if (k === marcado) b.classList.add("on");
+        if (k === clave(voz.lang)) b.classList.add("actual");
+        var img = d.createElement("img");
+        img.src = bandera(k);
+        img.alt = "";
+        img.width = 22;
+        img.height = 22;
+        img.loading = "lazy";
+        img.onerror = function() {
+          this.style.visibility = "hidden";
+        };
+        var sp = d.createElement("span"), nom = idiomaCorto(k), pr = nom.split(" · ");
+        sp.textContent = pr[0];
+        if (pr[1]) {
+          var rg = d.createElement("small");
+          rg.textContent = pr[1];
+          sp.appendChild(rg);
+        }
+        b.appendChild(img);
+        b.appendChild(sp);
+        gi.appendChild(b);
+      });
+      voces.forEach(function(v, i) {
+        if (clave(v.lang) !== marcado) return;
+        var b = d.createElement("button");
+        b.type = "button";
+        b.className = "vp-voz";
+        b.dataset.v = i;
+        b.setAttribute("role", "option");
+        b.setAttribute("aria-selected", String(v === voz));
+        b.innerHTML = "<span></span>" + (v.localService === false ? "<small></small>" : "");
+        b.firstChild.textContent = vozCorta(v);
+        if (b.lastChild.tagName === "SMALL") b.lastChild.textContent = T("en línea");
+        gv.appendChild(b);
       });
     }
+    caja.addEventListener("click", function(e) {
+      var bi = e.target.closest(".vp-idioma"), bv = e.target.closest(".vp-voz");
+      if (bi) {
+        e.stopPropagation();
+        marcado = bi.dataset.k;
+        armarPanel();
+        return;
+      }
+      if (bv) {
+        voz = voces[+bv.dataset.v];
+        try {
+          localStorage.setItem("vb-voz", voz.name);
+        } catch (x) {}
+        mostrar();
+      } else if (e.target.closest(".vp")) e.stopPropagation();
+    });
     function nombreVoz(v) {
       var n = v.name.replace(/^(Microsoft|Google)\s+/, "");
       return n + " · " + v.lang + (v.localService === false ? " · " + T("en línea") : "");
@@ -644,24 +754,9 @@
         return v.name === guardada && !idioma(v);
       })[0] || voces[0];
       voz = elegida;
-      var nombre = nombreVoz;
-      caja.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Voz") + '</span> <span class="desp-valor"></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" role="listbox" hidden data-no-traducir=""></ul>';
-      var ul = caja.querySelector("ul");
-      voces.forEach(function(v, i) {
-        var li = d.createElement("li");
-        li.setAttribute("role", "option");
-        li.dataset.v = i;
-        li.textContent = nombre(v);
-        li.setAttribute("aria-selected", String(v === voz));
-        ul.appendChild(li);
-      });
-      caja.querySelector(".desp-valor").textContent = nombre(voz);
-      Signo.desp(caja, function(i) {
-        voz = voces[+i];
-        try {
-          localStorage.setItem("vb-voz", voz.name);
-        } catch (e) {}
-      });
+      caja.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Voz") + '</span> <span class="desp-valor" data-no-traducir=""></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' + '<div class="desp-lista vp" role="dialog" hidden data-no-traducir=""><div class="vp-idiomas"></div><div class="vp-voces" role="listbox"></div></div>';
+      Signo.desp(caja, function() {});
+      mostrar();
       if (!voces.some(function(v) {
         return v.lang.toLowerCase().indexOf(pref) === 0;
       })) aviso(av, T("Tu navegador no tiene voces en el idioma de esta página. Podés elegir otra voz o instalar la de tu idioma desde la configuración de tu sistema."));
