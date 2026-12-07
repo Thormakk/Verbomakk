@@ -374,7 +374,12 @@
 
 (function() {
   "use strict";
-  var BLOQUES = {};
+  var BLOQUES = {
+    "300x250": "6555834208",
+    "160x600": "5554898676",
+    "728x90": "2616589192",
+    "468x60": "1760617188"
+  };
   var CLIENTE = "ca-pub-1961541553388127", programado = 0;
   function reales() {
     var c = document.documentElement.classList;
