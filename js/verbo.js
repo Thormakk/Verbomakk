@@ -778,6 +778,7 @@
       idx = 0;
       leyendo = true;
       pintar(t);
+      lect.style.height = ta.offsetHeight + "px";
       ta.hidden = true;
       lect.hidden = false;
       lect.scrollTop = 0;
