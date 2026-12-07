@@ -74,6 +74,10 @@
     panel.hidden = false;
     botonHerr.setAttribute("aria-expanded", "true");
     expandir(panel);
+    if (window.scrollY > 0) window.scrollTo({
+      top: 0,
+      behavior: QUIETO ? "auto" : "smooth"
+    });
   }
   function cerrarPanel() {
     if (panel.hidden || panel.dataset.cerrando) return;
@@ -96,6 +100,38 @@
     d.addEventListener("keydown", function(e) {
       if (e.key === "Escape" && !panel.hidden) cerrarPanel();
     });
+    function vaAOtra(a) {
+      try {
+        return new URL(a.href, location.href).pathname !== location.pathname;
+      } catch (e) {
+        return false;
+      }
+    }
+    function marcarViaje() {
+      if (!QUIETO) try {
+        sessionStorage.setItem("verbomakk-menu", "1");
+      } catch (e) {}
+    }
+    $$("a.herr", panel).forEach(function(a) {
+      a.addEventListener("click", function(e) {
+        if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.button) return;
+        if (!vaAOtra(a)) {
+          e.preventDefault();
+          cerrarPanel();
+          return;
+        }
+        marcarViaje();
+      });
+    });
+    if (raiz.classList.contains("menu-viene")) {
+      panel.hidden = false;
+      botonHerr.setAttribute("aria-expanded", "true");
+      raiz.classList.remove("menu-viene");
+      requestAnimationFrame(function() {
+        var fin = window.VERBOMAKK_VT;
+        if (fin && fin.then) fin.then(cerrarPanel, cerrarPanel); else setTimeout(cerrarPanel, 60);
+      });
+    }
     $$("[data-abrir-herr]").forEach(function(a) {
       a.addEventListener("click", function(e) {
         e.preventDefault();
@@ -138,7 +174,10 @@
           var a = $(".herr:not(.oculta-busq)", grilla);
           if (a) {
             e.preventDefault();
-            location.href = a.href;
+            if (vaAOtra(a)) {
+              marcarViaje();
+              location.href = a.href;
+            } else cerrarPanel();
           }
         }
       });

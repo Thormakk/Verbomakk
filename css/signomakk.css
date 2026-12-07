@@ -14,7 +14,8 @@
   --ic-hoja2:#3A3630;--ic-hoja:#2E2B26;--ic-trazo:#E6E0D4;--ic-punto:#D9A15A;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:light;scrollbar-gutter:stable}
+[data-tema="tinta"]{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--acento);text-decoration:none}a:hover{color:var(--acento-hover)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -697,7 +698,7 @@ img.mini{object-fit:cover}
 .nav-herr:hover,.nav-herr[aria-expanded="true"]{color:var(--tx)}
 .nav-herr svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 460ms var(--resorte,ease)}
 .nav-herr[aria-expanded="true"] svg{transform:rotate(180deg)}
-.panel-herr{position:absolute;left:0;right:0;top:100%;background:var(--bg);box-shadow:0 22px 40px -30px rgba(0,0,0,.35);border-bottom:1px solid var(--linea);max-height:calc(100vh - 80px);overflow:auto;scrollbar-width:thin}
+.panel-herr{position:static;background:var(--bg);border-top:1px solid var(--linea)}
 .panel-herr[hidden]{display:none}
 .cabecera .panel-herr .envoltura{display:block;padding-top:26px;padding-bottom:30px}
 .panel-herr .nota{margin:0 0 20px}
@@ -1201,7 +1202,6 @@ body.sec-corriendo:not(.sec-mano) .procesando:not(.sec-trabajo){visibility:hidde
   .cabecera .panel-herr .envoltura{max-width:1060px}
   .panel-herr .grilla,[data-anuncio="columna"] .panel-herr .grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px}
 }
-.panel-herr{max-height:calc(100dvh - 80px)}
 @media (min-width:1024px) and (max-width:1279.98px){
   html[data-anuncio="columna"] .capa-anuncio{display:none}
   html[data-anuncio="columna"] .portada :is(.zona,.sugeridas,.portada-gen,.cierre){max-width:760px}
@@ -1215,3 +1215,7 @@ body.sec-corriendo:not(.sec-mano) .procesando:not(.sec-trabajo){visibility:hidde
 .desp.arriba .desp-lista.entrando,.desp.arriba .desp-lista.saliendo{clip-path:inset(100% 0 0 0 round 6px 6px 0 0)}
 .desp-lista.dos:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
 .desp.arriba .desp-boton[aria-expanded="true"]{border-radius:0 0 6px 6px;border-bottom-color:var(--linea2);border-top-color:var(--linea)}
+.menu-viene .panel-herr[hidden]{display:block}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
