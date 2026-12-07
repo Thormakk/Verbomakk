@@ -669,6 +669,7 @@
     armar();
     if (S.addEventListener) S.addEventListener("voiceschanged", armar); else S.onvoiceschanged = armar;
     var partes = [], idx = 0, base = 0, palabrasEl = [], leyendo = false;
+    var cps = 14;
     function trozos(t) {
       var out = [], pos = 0, ors = segO ? Array.from(segO.segment(t)).map(function(s) {
         return s.segment;
@@ -748,17 +749,50 @@
       }
       u.rate = +(op.vel || 1);
       u.pitch = +(op.tono || 1);
+      var hubo = false, t0 = 0, enPausa = 0, desdePausa = 0, reloj = 0;
+      function transcurrido() {
+        return performance.now() - t0 - enPausa - (desdePausa ? performance.now() - desdePausa : 0);
+      }
+      function estimar() {
+        if (!leyendo) {
+          clearInterval(reloj);
+          return;
+        }
+        if (hubo) return;
+        if (S.paused) {
+          if (!desdePausa) desdePausa = performance.now();
+          return;
+        }
+        if (desdePausa) {
+          enPausa += performance.now() - desdePausa;
+          desdePausa = 0;
+        }
+        var ms = transcurrido();
+        if (ms > 350) marcar(p[0] + Math.min(p[1].length - 1, ms / 1e3 * cps * u.rate));
+      }
       u.onboundary = function(e) {
-        if (e.name === "word" || e.name === undefined) marcar(p[0] + e.charIndex);
+        if (e.name === "word" || e.name === undefined) {
+          hubo = true;
+          marcar(p[0] + e.charIndex);
+        }
       };
       u.onstart = function() {
         marcar(p[0]);
+        t0 = performance.now();
+        clearInterval(reloj);
+        reloj = setInterval(estimar, 120);
       };
       u.onend = function() {
+        clearInterval(reloj);
+        if (!hubo && t0) {
+          var ms = transcurrido();
+          if (ms > 600 && p[1].length > 15) cps = cps * .4 + p[1].length / (ms / 1e3) / u.rate * .6;
+        }
         idx++;
         siguiente();
       };
       u.onerror = function(e) {
+        clearInterval(reloj);
         if (e.error !== "interrupted" && e.error !== "canceled") {
           aviso(av, T("No se pudo leer con esa voz. Probá con otra."));
           fin();
