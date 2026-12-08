@@ -1220,3 +1220,6 @@ body.sec-corriendo:not(.sec-mano) .procesando:not(.sec-trabajo){visibility:hidde
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media (min-width:1024px){.texto-legal p,.texto-legal li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}.texto-legal p a[href^="http"],.texto-legal li a[href^="http"]{display:block;width:fit-content}}
+
+.texto-legal a[href^="http"]{overflow-wrap:anywhere}
