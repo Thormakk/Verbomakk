@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Iets anders",
   "Dirección copiada": "Adres gekopieerd",
   Copiado: "Gekopieerd",
+  "Enlace copiado": "Link gekopieerd",
   Guardado: "Opgeslagen",
   Copiar: "Kopiëren",
   Parar: "Stoppen",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Onzichtbaar personage",
   "{0} caracteres por minuto": "{0} tekens per minuut",
   "{0} palabras por minuto": "{0} woorden per minuut",
-  "Se guarda sola en tu navegador": "Het wordt automatisch opgeslagen in uw browser"
+  "Se guarda sola en tu navegador": "Het wordt automatisch opgeslagen in uw browser",
+  "Pasar la nota al teléfono": "Notitie naar je telefoon sturen",
+  "La nota que recibiste se agregó al final.": "De ontvangen notitie is aan het einde toegevoegd.",
+  "Compartir la traducción": "Vertaling delen"
 };

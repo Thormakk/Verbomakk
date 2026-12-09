@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "कुछ और",
   "Dirección copiada": "पता कॉपी हो गया",
   Copiado: "कॉपी हो गया",
+  "Enlace copiado": "लिंक कॉपी हुआ",
   Guardado: "सहेजा गया",
   Copiar: "कॉपी करें",
   Parar: "रोकें",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "अदृश्य अक्षर",
   "{0} caracteres por minuto": "प्रति मिनट {0} अक्षर",
   "{0} palabras por minuto": "प्रति मिनट {0} शब्द",
-  "Se guarda sola en tu navegador": "यह आपके ब्राउज़र में स्वचालित रूप से सेव हो जाता है"
+  "Se guarda sola en tu navegador": "यह आपके ब्राउज़र में स्वचालित रूप से सेव हो जाता है",
+  "Pasar la nota al teléfono": "नोट फ़ोन पर भेजें",
+  "La nota que recibiste se agregó al final.": "मिला हुआ नोट आख़िर में जोड़ दिया गया।",
+  "Compartir la traducción": "अनुवाद साझा करें"
 };

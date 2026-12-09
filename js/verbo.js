@@ -59,6 +59,114 @@
     usado[clave] = 1;
     contar(dt);
   }
+  var qrLib;
+  function vbQR(caja, texto, rotulo) {
+    qrLib = qrLib || new Promise(function(ok) {
+      var s = d.createElement("script");
+      s.src = "/vendor/qrcode.js";
+      s.onload = ok;
+      d.head.appendChild(s);
+    });
+    return qrLib.then(function() {
+      var q = window.qrcode(0, "H");
+      q.addData(unescape(encodeURIComponent(texto)));
+      q.make();
+      var C = 6, M = 3, n = q.getModuleCount(), t = n * C + 2 * M, P = n * C * .22 * 1.24, g = .35 * C, cx = t / 2;
+      caja.innerHTML = q.createSvgTag({
+        cellSize: C,
+        margin: M,
+        scalable: true
+      });
+      var svg = caja.querySelector("svg");
+      if (svg) {
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", rotulo);
+        svg.insertAdjacentHTML("beforeend", '<circle cx="' + cx + '" cy="' + cx + '" r="' + (P / 2 - g / 2) + '" fill="#FFFFFF" stroke="#000000" stroke-width="' + g + '"/>' + '<clipPath id="' + caja.id + '-logo"><circle cx="' + cx + '" cy="' + cx + '" r="' + (P / 2 - g) + '"/></clipPath>' + '<image href="/img/thormakk-qr.png" x="' + (cx - (P / 2 - g)) + '" y="' + (cx - (P / 2 - g)) + '" width="' + (P - 2 * g) + '" height="' + (P - 2 * g) + '" preserveAspectRatio="xMidYMid meet" clip-path="url(#' + caja.id + '-logo)"/>');
+      }
+    });
+  }
+  function b64u(u) {
+    var s = "";
+    for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function deB64u(t) {
+    t = t.replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) t += "=";
+    var s = atob(t), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  function empacar(t) {
+    var u = (new TextEncoder).encode(t);
+    if (!window.CompressionStream) return Promise.resolve("p" + b64u(u));
+    return new Response(new Blob([ u ]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer().then(function(b) {
+      return "z" + b64u(new Uint8Array(b));
+    }, function() {
+      return "p" + b64u(u);
+    });
+  }
+  function desempacar(c) {
+    var u = deB64u(c.slice(1));
+    if (c[0] === "p") return Promise.resolve((new TextDecoder).decode(u));
+    return new Response(new Blob([ u ]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  }
+  function recibido(alLlegar) {
+    function leer() {
+      var m = location.hash.match(/^#t=([pz][A-Za-z0-9_-]+)$/);
+      if (!m) return;
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (e) {}
+      try {
+        desempacar(m[1]).then(function(t) {
+          if (t) alLlegar(t);
+        }, function() {});
+      } catch (e) {}
+    }
+    leer();
+    addEventListener("hashchange", leer);
+  }
+  function compartir(p, texto, rotulo) {
+    var caja = $(p + "-compartir-caja"), url = "";
+    $(p + "-compartir").addEventListener("click", function() {
+      var t = texto();
+      if (!t) return;
+      empacar(t).then(function(c) {
+        url = location.origin + location.pathname + "#t=" + c;
+        var largo = url.length > 1250;
+        $(p + "-qr").hidden = largo;
+        $(p + "-qr-largo").hidden = !largo;
+        if (!largo) vbQR($(p + "-qr"), url, rotulo);
+        caja.hidden = false;
+        caja.scrollIntoView({
+          block: "nearest",
+          behavior: "smooth"
+        });
+      });
+    });
+    $(p + "-cerrar").addEventListener("click", function() {
+      caja.hidden = true;
+    });
+    $(p + "-copiar-enlace").addEventListener("click", function() {
+      var b = this, t = b.textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function() {
+        b.textContent = T("Enlace copiado");
+        setTimeout(function() {
+          b.textContent = t;
+        }, 2200);
+      }, function() {});
+    });
+    $(p + "-enviar").addEventListener("click", function() {
+      if (navigator.share) navigator.share({
+        title: d.title,
+        url: url
+      }).catch(function() {}); else $(p + "-copiar-enlace").click();
+    });
+    return function() {
+      caja.hidden = true;
+    };
+  }
   var SEG = window.Intl && Intl.Segmenter;
   var segP = SEG && new Intl.Segmenter(LANG, {
     granularity: "word"
@@ -198,7 +306,22 @@
     $("b-borrar").addEventListener("click", function() {
       a.value = b.value = "";
       aviso(err, "");
+      cerrarB();
       a.focus();
+    });
+    var cerrarB = compartir("b", function() {
+      if (!a.value.trim()) {
+        (ultimo === "a" ? a : b).focus();
+        return "";
+      }
+      return a.value;
+    }, T("Compartir la traducción"));
+    a.addEventListener("input", cerrarB);
+    b.addEventListener("input", cerrarB);
+    recibido(function(t) {
+      a.value = t;
+      ultimo = "a";
+      aBin();
     });
   })();
   if ($("m-a")) (function() {
@@ -422,7 +545,22 @@
       parar();
       a.value = b.value = "";
       aviso(err, "");
+      cerrarM();
       a.focus();
+    });
+    var cerrarM = compartir("m", function() {
+      if (!a.value.trim()) {
+        (ultimo === "a" ? a : b).focus();
+        return "";
+      }
+      return a.value;
+    }, T("Compartir la traducción"));
+    a.addEventListener("input", cerrarM);
+    b.addEventListener("input", cerrarM);
+    recibido(function(t) {
+      a.value = t;
+      ultimo = "a";
+      desdeTexto();
     });
     function pasos() {
       var u = 1.2 / (+op.wpm || 20), l = [], m = b.value.replace(/[.•∙]/g, "·").replace(/[-_–—]/g, "−").trim();
@@ -1544,7 +1682,7 @@
       var w = palabras(ed.innerText);
       cu.textContent = w === 1 ? T("1 palabra") : F("{0} palabras", num(w));
       var nada = vacio();
-      [ "n-bajar", "n-docx", "n-html", "n-copiar", "n-borrar" ].forEach(function(id) {
+      [ "n-bajar", "n-docx", "n-html", "n-copiar", "n-compartir", "n-borrar" ].forEach(function(id) {
         $(id).disabled = nada;
       });
     }
@@ -1921,7 +2059,20 @@
       ed.innerHTML = "<p><br></p>";
       guardar();
       cuenta();
+      cerrarN();
       ed.focus();
+    });
+    var cerrarN = compartir("n", function() {
+      return vacio() ? "" : textoPlano();
+    }, T("Pasar la nota al teléfono"));
+    ed.addEventListener("input", cerrarN);
+    recibido(function(t) {
+      if (vacio()) ed.innerHTML = textoAHtml(t); else {
+        ed.insertAdjacentHTML("beforeend", "<p><br></p>" + textoAHtml(t));
+        aviso($("n-aviso"), T("La nota que recibiste se agregó al final."));
+      }
+      guardar();
+      cuenta();
     });
     function xe(t) {
       return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

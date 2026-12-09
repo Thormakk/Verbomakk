@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "その他",
   "Dirección copiada": "アドレスをコピーしました",
   Copiado: "コピーしました",
+  "Enlace copiado": "リンクをコピーしました",
   Guardado: "保存しました",
   Copiar: "コピー",
   Parar: "停止",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "見えないキャラクター",
   "{0} caracteres por minuto": "1分あたり{0}文字数",
   "{0} palabras por minuto": "{0} 語毎分",
-  "Se guarda sola en tu navegador": "ブラウザに自動的に保存されます"
+  "Se guarda sola en tu navegador": "ブラウザに自動的に保存されます",
+  "Pasar la nota al teléfono": "メモをスマホに送る",
+  "La nota que recibiste se agregó al final.": "受け取ったメモを末尾に追加しました。",
+  "Compartir la traducción": "翻訳を共有"
 };

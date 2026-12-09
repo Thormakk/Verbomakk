@@ -127,3 +127,14 @@
 .desp.arriba:has(.vp) .desp-boton[aria-expanded="true"]::before{bottom:auto;top:-2px}
 #v-voces:empty{display:none}
 .vp-solo .vp-idioma[aria-selected="true"],.vp-solo .vp-idioma[aria-selected="true"]:hover{background:var(--acento);border-color:var(--acento);color:var(--hoja);font-weight:700}
+.vb-compartir{margin-top:18px;border:1px solid var(--linea);border-radius:10px;background:var(--hoja);padding:24px 28px;text-align:left}
+.vb-compartir .on-cabeza{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:center}
+.vb-compartir .leido-tipo{margin-bottom:8px}
+.vb-compartir .on-sub{color:var(--sec);font-size:15px;line-height:1.55;margin:0}
+.vb-compartir > .on-sub{margin-top:4px}
+.vb-compartir .leido-acciones{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vb-compartir .on-qr{background:#fff;border-radius:8px;padding:6px;aspect-ratio:1}
+.vb-compartir .on-qr svg{display:block;width:100%;height:100%}
+.vb-compartir .on-link{font-size:14px;color:var(--acento);transition:color .46s var(--resorte)}
+.vb-compartir .on-link:hover{color:var(--acento-hover)}
+@media (max-width:700px){.vb-compartir{padding:20px}.vb-compartir .on-cabeza{grid-template-columns:1fr;justify-items:center;text-align:center}.vb-compartir .leido-acciones{justify-content:center}.vb-compartir .on-qr{width:220px}}

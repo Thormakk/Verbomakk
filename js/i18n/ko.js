@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "기타",
   "Dirección copiada": "주소 복사됨",
   Copiado: "복사됨",
+  "Enlace copiado": "링크를 복사했습니다",
   Guardado: "저장했습니다",
   Copiar: "복사",
   Parar: "정지",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "보이지 않는 캐릭터",
   "{0} caracteres por minuto": "분당 {0}자 수",
   "{0} palabras por minuto": "분당 {0} 단어",
-  "Se guarda sola en tu navegador": "브라우저에 자동으로 저장됩니다"
+  "Se guarda sola en tu navegador": "브라우저에 자동으로 저장됩니다",
+  "Pasar la nota al teléfono": "쪽지를 휴대폰으로 보내기",
+  "La nota que recibiste se agregó al final.": "받은 쪽지를 끝에 추가했습니다.",
+  "Compartir la traducción": "번역 공유"
 };

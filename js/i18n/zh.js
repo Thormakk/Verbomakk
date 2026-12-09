@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "其他原因",
   "Dirección copiada": "地址已复制",
   Copiado: "已复制",
+  "Enlace copiado": "链接已复制",
   Guardado: "已保存",
   Copiar: "复制",
   Parar: "停止",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "隐形字符",
   "{0} caracteres por minuto": "每分钟{0}字符数",
   "{0} palabras por minuto": "每分钟{0}字数",
-  "Se guarda sola en tu navegador": "它会自动保存在你的浏览器中"
+  "Se guarda sola en tu navegador": "它会自动保存在你的浏览器中",
+  "Pasar la nota al teléfono": "把笔记发送到手机",
+  "La nota que recibiste se agregó al final.": "收到的笔记已添加到末尾。",
+  "Compartir la traducción": "分享翻译"
 };

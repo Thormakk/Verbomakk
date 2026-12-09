@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Něco jiného",
   "Dirección copiada": "Adresa zkopírována",
   Copiado: "Zkopírováno",
+  "Enlace copiado": "Odkaz zkopírován",
   Guardado: "Uloženo",
   Copiar: "Kopírovat",
   Parar: "Zastavit",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Neviditelná postava",
   "{0} caracteres por minuto": "{0} znaků za minutu",
   "{0} palabras por minuto": "{0} slov za minutu",
-  "Se guarda sola en tu navegador": "Je automaticky uložen ve vašem prohlížeči"
+  "Se guarda sola en tu navegador": "Je automaticky uložen ve vašem prohlížeči",
+  "Pasar la nota al teléfono": "Poslat poznámku do telefonu",
+  "La nota que recibiste se agregó al final.": "Přijatá poznámka byla přidána na konec.",
+  "Compartir la traducción": "Sdílet překlad"
 };

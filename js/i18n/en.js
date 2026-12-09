@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Another thing",
   "Dirección copiada": "Address copied",
   Copiado: "Copied",
+  "Enlace copiado": "Link copied",
   Guardado: "Saved",
   Copiar: "Copy",
   Parar: "Stop",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Invisible character",
   "{0} caracteres por minuto": "{0} characters per minute",
   "{0} palabras por minuto": "{0} words per minute",
-  "Se guarda sola en tu navegador": "It is saved automatically in your browser"
+  "Se guarda sola en tu navegador": "It is saved automatically in your browser",
+  "Pasar la nota al teléfono": "Send the note to your phone",
+  "La nota que recibiste se agregó al final.": "The note you received was added at the end.",
+  "Compartir la traducción": "Share the translation"
 };

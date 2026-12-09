@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Інше",
   "Dirección copiada": "Адресу скопійовано",
   Copiado: "Скопійовано",
+  "Enlace copiado": "Посилання скопійовано",
   Guardado: "Збережено",
   Copiar: "Копіювати",
   Parar: "Зупинити",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Невидимий персонаж",
   "{0} caracteres por minuto": "{0} символів за хвилину",
   "{0} palabras por minuto": "{0} слів за хвилину",
-  "Se guarda sola en tu navegador": "Він автоматично зберігається у вашому браузері"
+  "Se guarda sola en tu navegador": "Він автоматично зберігається у вашому браузері",
+  "Pasar la nota al teléfono": "Надіслати записку на телефон",
+  "La nota que recibiste se agregó al final.": "Отриману записку додано в кінець.",
+  "Compartir la traducción": "Поділитися перекладом"
 };

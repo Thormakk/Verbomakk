@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Något annat",
   "Dirección copiada": "Adressen kopierad",
   Copiado: "Kopierat",
+  "Enlace copiado": "Länken har kopierats",
   Guardado: "Sparat",
   Copiar: "Kopiera",
   Parar: "Stoppa",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Osynlig karaktär",
   "{0} caracteres por minuto": "{0} tecken per minut",
   "{0} palabras por minuto": "{0} ord per minut",
-  "Se guarda sola en tu navegador": "Det sparas automatiskt i din webbläsare"
+  "Se guarda sola en tu navegador": "Det sparas automatiskt i din webbläsare",
+  "Pasar la nota al teléfono": "Skicka anteckningen till mobilen",
+  "La nota que recibiste se agregó al final.": "Anteckningen du fick lades till i slutet.",
+  "Compartir la traducción": "Dela översättningen"
 };

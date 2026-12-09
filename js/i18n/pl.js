@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Coś innego",
   "Dirección copiada": "Skopiowano adres",
   Copiado: "Skopiowano",
+  "Enlace copiado": "Link skopiowany",
   Guardado: "Zapisano",
   Copiar: "Kopiuj",
   Parar: "Zatrzymaj",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Niewidzialna postać",
   "{0} caracteres por minuto": "{0} znaków na minutę",
   "{0} palabras por minuto": "{0} słów na minutę",
-  "Se guarda sola en tu navegador": "Jest automatycznie zapisywany w Twojej przeglądarce"
+  "Se guarda sola en tu navegador": "Jest automatycznie zapisywany w Twojej przeglądarce",
+  "Pasar la nota al teléfono": "Wyślij notatkę na telefon",
+  "La nota que recibiste se agregó al final.": "Otrzymana notatka została dodana na końcu.",
+  "Compartir la traducción": "Udostępnij tłumaczenie"
 };

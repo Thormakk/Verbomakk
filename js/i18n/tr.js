@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Başka bir şey",
   "Dirección copiada": "Adres kopyalandı",
   Copiado: "Kopyalandı",
+  "Enlace copiado": "Bağlantı kopyalandı",
   Guardado: "Kaydedildi",
   Copiar: "Kopyala",
   Parar: "Durdur",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Görünmez karakter",
   "{0} caracteres por minuto": "Dakikada {0} karakter",
   "{0} palabras por minuto": "{0} kelime/dakikada",
-  "Se guarda sola en tu navegador": "Tarayıcınıza otomatik olarak kaydedilir"
+  "Se guarda sola en tu navegador": "Tarayıcınıza otomatik olarak kaydedilir",
+  "Pasar la nota al teléfono": "Notu telefona gönder",
+  "La nota que recibiste se agregó al final.": "Aldığınız not sona eklendi.",
+  "Compartir la traducción": "Çeviriyi paylaş"
 };

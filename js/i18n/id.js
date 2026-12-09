@@ -15,6 +15,7 @@ window.IM_DIC = {
   "Otra cosa": "Hal lain",
   "Dirección copiada": "Alamat disalin",
   Copiado: "Disalin",
+  "Enlace copiado": "Tautan disalin",
   Guardado: "Tersimpan",
   Copiar: "Salin",
   Parar: "Berhenti",
@@ -72,5 +73,8 @@ window.IM_DIC = {
   "Carácter invisible": "Karakter tak terlihat",
   "{0} caracteres por minuto": "{0} karakter per menit",
   "{0} palabras por minuto": "{0} kata per menit",
-  "Se guarda sola en tu navegador": "Fitur tersebut disimpan secara otomatis di browser Anda"
+  "Se guarda sola en tu navegador": "Fitur tersebut disimpan secara otomatis di browser Anda",
+  "Pasar la nota al teléfono": "Kirim catatan ke ponsel",
+  "La nota que recibiste se agregó al final.": "Catatan yang Anda terima ditambahkan di akhir.",
+  "Compartir la traducción": "Bagikan terjemahan"
 };
