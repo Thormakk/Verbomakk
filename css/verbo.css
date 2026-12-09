@@ -138,3 +138,4 @@
 .vb-compartir .on-link{font-size:14px;color:var(--acento);transition:color .46s var(--resorte)}
 .vb-compartir .on-link:hover{color:var(--acento-hover)}
 @media (max-width:700px){.vb-compartir{padding:20px}.vb-compartir .on-cabeza{grid-template-columns:1fr;justify-items:center;text-align:center}.vb-compartir .leido-acciones{justify-content:center}.vb-compartir .on-qr{width:220px}}
+.vb-compartir .rr-signo{margin:16px 0 0;font-size:14px;color:var(--sec);line-height:1.5}
