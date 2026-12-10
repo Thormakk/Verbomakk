@@ -89,6 +89,16 @@
       delete panel.dataset.cerrando;
     });
   }
+  if (panel) {
+    var marcarPanel = function() {
+      raiz.classList.toggle("panel-herr-abierto", !panel.hidden);
+    };
+    marcarPanel();
+    new MutationObserver(marcarPanel).observe(panel, {
+      attributes: true,
+      attributeFilter: [ "hidden" ]
+    });
+  }
   if (botonHerr && panel) {
     botonHerr.addEventListener("click", function(e) {
       e.stopPropagation();
