@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Он сохраняется автоматически в вашем браузере",
   "Pasar la nota al teléfono": "Отправить записку на телефон",
   "La nota que recibiste se agregó al final.": "Полученная записка добавлена в конец.",
-  "Compartir la traducción": "Поделиться переводом"
+  "Compartir la traducción": "Поделиться переводом",
+  "Tu nota": "Ваша заметка"
 };

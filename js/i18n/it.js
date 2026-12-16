@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Viene salvato automaticamente nel tuo browser",
   "Pasar la nota al teléfono": "Invia la nota al telefono",
   "La nota que recibiste se agregó al final.": "La nota ricevuta è stata aggiunta alla fine.",
-  "Compartir la traducción": "Condividi la traduzione"
+  "Compartir la traducción": "Condividi la traduzione",
+  "Tu nota": "La tua nota"
 };

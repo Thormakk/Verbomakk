@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "यह आपके ब्राउज़र में स्वचालित रूप से सेव हो जाता है",
   "Pasar la nota al teléfono": "नोट फ़ोन पर भेजें",
   "La nota que recibiste se agregó al final.": "मिला हुआ नोट आख़िर में जोड़ दिया गया।",
-  "Compartir la traducción": "अनुवाद साझा करें"
+  "Compartir la traducción": "अनुवाद साझा करें",
+  "Tu nota": "आपका नोट"
 };

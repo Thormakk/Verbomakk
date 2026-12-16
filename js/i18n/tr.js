@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Tarayıcınıza otomatik olarak kaydedilir",
   "Pasar la nota al teléfono": "Notu telefona gönder",
   "La nota que recibiste se agregó al final.": "Aldığınız not sona eklendi.",
-  "Compartir la traducción": "Çeviriyi paylaş"
+  "Compartir la traducción": "Çeviriyi paylaş",
+  "Tu nota": "Notunuz"
 };

@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "ブラウザに自動的に保存されます",
   "Pasar la nota al teléfono": "メモをスマホに送る",
   "La nota que recibiste se agregó al final.": "受け取ったメモを末尾に追加しました。",
-  "Compartir la traducción": "翻訳を共有"
+  "Compartir la traducción": "翻訳を共有",
+  "Tu nota": "あなたのメモ"
 };

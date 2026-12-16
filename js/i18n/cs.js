@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Je automaticky uložen ve vašem prohlížeči",
   "Pasar la nota al teléfono": "Poslat poznámku do telefonu",
   "La nota que recibiste se agregó al final.": "Přijatá poznámka byla přidána na konec.",
-  "Compartir la traducción": "Sdílet překlad"
+  "Compartir la traducción": "Sdílet překlad",
+  "Tu nota": "Vaše poznámka"
 };

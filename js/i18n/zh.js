@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "它会自动保存在你的浏览器中",
   "Pasar la nota al teléfono": "把笔记发送到手机",
   "La nota que recibiste se agregó al final.": "收到的笔记已添加到末尾。",
-  "Compartir la traducción": "分享翻译"
+  "Compartir la traducción": "分享翻译",
+  "Tu nota": "你的笔记"
 };

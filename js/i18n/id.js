@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Fitur tersebut disimpan secara otomatis di browser Anda",
   "Pasar la nota al teléfono": "Kirim catatan ke ponsel",
   "La nota que recibiste se agregó al final.": "Catatan yang Anda terima ditambahkan di akhir.",
-  "Compartir la traducción": "Bagikan terjemahan"
+  "Compartir la traducción": "Bagikan terjemahan",
+  "Tu nota": "Catatan Anda"
 };

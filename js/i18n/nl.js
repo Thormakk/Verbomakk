@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Het wordt automatisch opgeslagen in uw browser",
   "Pasar la nota al teléfono": "Notitie naar je telefoon sturen",
   "La nota que recibiste se agregó al final.": "De ontvangen notitie is aan het einde toegevoegd.",
-  "Compartir la traducción": "Vertaling delen"
+  "Compartir la traducción": "Vertaling delen",
+  "Tu nota": "Jouw notitie"
 };

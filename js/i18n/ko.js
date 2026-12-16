@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "브라우저에 자동으로 저장됩니다",
   "Pasar la nota al teléfono": "쪽지를 휴대폰으로 보내기",
   "La nota que recibiste se agregó al final.": "받은 쪽지를 끝에 추가했습니다.",
-  "Compartir la traducción": "번역 공유"
+  "Compartir la traducción": "번역 공유",
+  "Tu nota": "내 메모"
 };

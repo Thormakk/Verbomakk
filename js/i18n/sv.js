@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Det sparas automatiskt i din webbläsare",
   "Pasar la nota al teléfono": "Skicka anteckningen till mobilen",
   "La nota que recibiste se agregó al final.": "Anteckningen du fick lades till i slutet.",
-  "Compartir la traducción": "Dela översättningen"
+  "Compartir la traducción": "Dela översättningen",
+  "Tu nota": "Din anteckning"
 };

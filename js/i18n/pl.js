@@ -76,5 +76,6 @@ window.IM_DIC = {
   "Se guarda sola en tu navegador": "Jest automatycznie zapisywany w Twojej przeglądarce",
   "Pasar la nota al teléfono": "Wyślij notatkę na telefon",
   "La nota que recibiste se agregó al final.": "Otrzymana notatka została dodana na końcu.",
-  "Compartir la traducción": "Udostępnij tłumaczenie"
+  "Compartir la traducción": "Udostępnij tłumaczenie",
+  "Tu nota": "Twoja notatka"
 };
