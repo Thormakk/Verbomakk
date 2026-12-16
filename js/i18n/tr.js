@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Notu telefona gönder",
   "La nota que recibiste se agregó al final.": "Aldığınız not sona eklendi.",
   "Compartir la traducción": "Çeviriyi paylaş",
-  "Tu nota": "Notunuz"
+  "Tu nota": "Notunuz",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Yardımcı olmadığı için üzgünüz. Ne oldu?"
 };

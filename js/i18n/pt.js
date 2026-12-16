@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Enviar a nota para o celular",
   "La nota que recibiste se agregó al final.": "A nota que você recebeu foi adicionada no final.",
   "Compartir la traducción": "Compartilhar a tradução",
-  "Tu nota": "Sua nota"
+  "Tu nota": "Sua nota",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Lamentamos que não tenha ajudado. O que aconteceu?"
 };

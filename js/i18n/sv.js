@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Skicka anteckningen till mobilen",
   "La nota que recibiste se agregó al final.": "Anteckningen du fick lades till i slutet.",
   "Compartir la traducción": "Dela översättningen",
-  "Tu nota": "Din anteckning"
+  "Tu nota": "Din anteckning",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Vi är ledsna att det inte hjälpte. Vad hände?"
 };

@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Poslat poznámku do telefonu",
   "La nota que recibiste se agregó al final.": "Přijatá poznámka byla přidána na konec.",
   "Compartir la traducción": "Sdílet překlad",
-  "Tu nota": "Vaše poznámka"
+  "Tu nota": "Vaše poznámka",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Je nám líto, že to nepomohlo. Co se stalo?"
 };

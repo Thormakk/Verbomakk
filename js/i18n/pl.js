@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Wyślij notatkę na telefon",
   "La nota que recibiste se agregó al final.": "Otrzymana notatka została dodana na końcu.",
   "Compartir la traducción": "Udostępnij tłumaczenie",
-  "Tu nota": "Twoja notatka"
+  "Tu nota": "Twoja notatka",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Przykro nam, że to nie pomogło. Co się stało?"
 };

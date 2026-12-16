@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Kirim catatan ke ponsel",
   "La nota que recibiste se agregó al final.": "Catatan yang Anda terima ditambahkan di akhir.",
   "Compartir la traducción": "Bagikan terjemahan",
-  "Tu nota": "Catatan Anda"
+  "Tu nota": "Catatan Anda",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Kami minta maaf itu tidak membantu. Apa yang terjadi?"
 };

@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "把笔记发送到手机",
   "La nota que recibiste se agregó al final.": "收到的笔记已添加到末尾。",
   "Compartir la traducción": "分享翻译",
-  "Tu nota": "你的笔记"
+  "Tu nota": "你的笔记",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "很抱歉没帮上忙。发生了什么？"
 };

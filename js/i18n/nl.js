@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Notitie naar je telefoon sturen",
   "La nota que recibiste se agregó al final.": "De ontvangen notitie is aan het einde toegevoegd.",
   "Compartir la traducción": "Vertaling delen",
-  "Tu nota": "Jouw notitie"
+  "Tu nota": "Jouw notitie",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Het spijt ons dat het niet geholpen heeft. Wat is er gebeurd?"
 };

@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "नोट फ़ोन पर भेजें",
   "La nota que recibiste se agregó al final.": "मिला हुआ नोट आख़िर में जोड़ दिया गया।",
   "Compartir la traducción": "अनुवाद साझा करें",
-  "Tu nota": "आपका नोट"
+  "Tu nota": "आपका नोट",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "हमें खेद है कि इससे मदद नहीं मिली। क्या हुआ?"
 };

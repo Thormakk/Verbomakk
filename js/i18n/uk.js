@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "Надіслати записку на телефон",
   "La nota que recibiste se agregó al final.": "Отриману записку додано в кінець.",
   "Compartir la traducción": "Поділитися перекладом",
-  "Tu nota": "Ваша нотатка"
+  "Tu nota": "Ваша нотатка",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Вибачте, що це не допомогло. Що сталося?"
 };

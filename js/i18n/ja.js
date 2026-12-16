@@ -77,5 +77,6 @@ window.IM_DIC = {
   "Pasar la nota al teléfono": "メモをスマホに送る",
   "La nota que recibiste se agregó al final.": "受け取ったメモを末尾に追加しました。",
   "Compartir la traducción": "翻訳を共有",
-  "Tu nota": "あなたのメモ"
+  "Tu nota": "あなたのメモ",
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "役に立たず申し訳ありません。何があったのですか?"
 };
