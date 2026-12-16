@@ -228,11 +228,24 @@
         resultado: "ok"
       });
     }
-    ta.addEventListener("input", act);
+    function guardar() {
+      try {
+        if (ta.value.trim()) localStorage.setItem("vb-contador", ta.value); else localStorage.removeItem("vb-contador");
+      } catch (e) {}
+    }
+    try {
+      var gc = localStorage.getItem("vb-contador");
+      if (gc) ta.value = gc;
+    } catch (e) {}
+    ta.addEventListener("input", function() {
+      act();
+      guardar();
+    });
     act();
     $("c-borrar").addEventListener("click", function() {
       ta.value = "";
       act();
+      guardar();
       ta.focus();
     });
     $("c-copiar").addEventListener("click", function() {
@@ -863,6 +876,7 @@
       }
       if (bv) {
         voz = voces[+bv.dataset.v];
+        aMano = true;
         try {
           localStorage.setItem("vb-voz", voz.name);
         } catch (x) {}
@@ -883,8 +897,10 @@
     }
     ta.addEventListener("input", cargarDetector);
     ta.addEventListener("focus", cargarDetector);
+    var aMano = false;
     function vozDelTexto(t) {
-      if (!window.VB_idioma || !voz) return;
+      if (!window.VB_idioma || !voz || aMano) return;
+      if ((t.match(/\p{L}/gu) || []).length < 40 && !/(?!\p{Script=Latin})\p{L}/u.test(t)) return;
       var l = window.VB_idioma(t, codigo(voz));
       if (!l || l === codigo(voz)) return;
       var c = voces.filter(function(v) {
@@ -915,6 +931,7 @@
         return v.name === guardada && !idioma(v);
       })[0] || voces[0];
       voz = elegida;
+      if (guardada && voz && voz.name === guardada) aMano = true;
       caja.innerHTML = '<button type="button" class="desp-boton" aria-expanded="false"><span class="desp-texto"><span class="desp-rotulo">' + T("Voz") + '</span> <span class="desp-valor" data-no-traducir=""></span></span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' + '<div class="desp-lista vp" role="dialog" hidden data-no-traducir=""><div class="vp-idiomas"></div><div class="vp-voces" role="listbox"></div></div>';
       Signo.desp(caja, function() {});
       mostrar();
