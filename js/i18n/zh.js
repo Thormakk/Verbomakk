@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "收到的笔记已添加到末尾。",
   "Compartir la traducción": "分享翻译",
   "Tu nota": "你的笔记",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "很抱歉没帮上忙。发生了什么？"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "很抱歉没帮上忙。发生了什么？",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "标有 “在线” 的语音在第三方服务器上运行:文本会发送到那里进行朗读。其他语音在本设备上运行。"
 };

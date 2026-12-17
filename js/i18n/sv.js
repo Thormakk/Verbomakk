@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "Anteckningen du fick lades till i slutet.",
   "Compartir la traducción": "Dela översättningen",
   "Tu nota": "Din anteckning",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Vi är ledsna att det inte hjälpte. Vad hände?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Vi är ledsna att det inte hjälpte. Vad hände?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Röster markerade ”Online” fungerar på tredje parts servrar: texten skickas dit för att läsas upp. De andra rösterna fungerar på den här enheten."
 };

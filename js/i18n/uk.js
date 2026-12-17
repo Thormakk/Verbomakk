@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "Отриману записку додано в кінець.",
   "Compartir la traducción": "Поділитися перекладом",
   "Tu nota": "Ваша нотатка",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Вибачте, що це не допомогло. Що сталося?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Вибачте, що це не допомогло. Що сталося?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Голоси з позначкою «онлайн» працюють на серверах третіх сторін: текст надсилається туди, щоб його озвучили. Решта голосів працює на цьому пристрої."
 };

@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "받은 쪽지를 끝에 추가했습니다.",
   "Compartir la traducción": "번역 공유",
   "Tu nota": "내 메모",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "도움이 되지 못해 죄송합니다. 무슨 일이 있었나요?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "도움이 되지 못해 죄송합니다. 무슨 일이 있었나요?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "“온라인”(으)로 표시된 음성은 제3자 서버에서 작동하며, 읽어 주기 위해 텍스트가 그곳으로 전송됩니다. 나머지 음성은 이 기기에서 작동합니다."
 };

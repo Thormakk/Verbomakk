@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "Aldığınız not sona eklendi.",
   "Compartir la traducción": "Çeviriyi paylaş",
   "Tu nota": "Notunuz",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Yardımcı olmadığı için üzgünüz. Ne oldu?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Yardımcı olmadığı için üzgünüz. Ne oldu?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "“çevrimiçi” olarak işaretlenen sesler üçüncü tarafların sunucularında çalışır: metin okunması için oraya gönderilir. Diğer sesler bu cihazda çalışır."
 };

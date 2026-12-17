@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "The note you received was added at the end.",
   "Compartir la traducción": "Share the translation",
   "Tu nota": "Your note",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "We're sorry it didn't help. What happened?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "We're sorry it didn't help. What happened?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Voices marked “online” run on third-party servers: the text is sent there to be read aloud. The other voices run on this device."
 };

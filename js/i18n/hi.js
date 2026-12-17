@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "मिला हुआ नोट आख़िर में जोड़ दिया गया।",
   "Compartir la traducción": "अनुवाद साझा करें",
   "Tu nota": "आपका नोट",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "हमें खेद है कि इससे मदद नहीं मिली। क्या हुआ?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "हमें खेद है कि इससे मदद नहीं मिली। क्या हुआ?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "“ऑनलाइन” चिह्नित आवाज़ें तीसरे पक्ष के सर्वर पर चलती हैं: पढ़ने के लिए टेक्स्ट वहाँ भेजा जाता है। बाकी आवाज़ें इस डिवाइस पर चलती हैं।"
 };

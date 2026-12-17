@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "受け取ったメモを末尾に追加しました。",
   "Compartir la traducción": "翻訳を共有",
   "Tu nota": "あなたのメモ",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "役に立たず申し訳ありません。何があったのですか?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "役に立たず申し訳ありません。何があったのですか?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "「オンライン」 と表示されている音声はサードパーティのサーバーで動作し、読み上げのためにテキストがそこへ送信されます。それ以外の音声はこの端末で動作します。"
 };

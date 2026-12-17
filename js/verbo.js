@@ -913,9 +913,27 @@
         mostrar();
       }
     }
+    function notaVoces() {
+      var n = $("v-nota-voces"), hay = voces.some(function(v) {
+        return v.localService === false;
+      });
+      if (!hay) {
+        if (n) n.hidden = true;
+        return;
+      }
+      if (!n) {
+        n = d.createElement("p");
+        n.id = "v-nota-voces";
+        n.className = "gen-ayuda";
+        caja.parentNode.insertBefore(n, caja.nextSibling);
+      }
+      n.textContent = T("Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.");
+      n.hidden = false;
+    }
     function armar() {
       voces = S.getVoices().slice();
       if (!voces.length) return;
+      notaVoces();
       var pref = LANG.toLowerCase();
       var idioma = function(v) {
         return v.lang.toLowerCase().replace("_", "-").indexOf(pref) === 0 ? 0 : 1;

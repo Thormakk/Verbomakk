@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "Přijatá poznámka byla přidána na konec.",
   "Compartir la traducción": "Sdílet překlad",
   "Tu nota": "Vaše poznámka",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Je nám líto, že to nepomohlo. Co se stalo?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Je nám líto, že to nepomohlo. Co se stalo?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Hlasy označené „online“ fungují na serverech třetích stran: text se tam odesílá, aby jej přečetly. Ostatní hlasy fungují v tomto zařízení."
 };

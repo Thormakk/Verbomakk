@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "Catatan yang Anda terima ditambahkan di akhir.",
   "Compartir la traducción": "Bagikan terjemahan",
   "Tu nota": "Catatan Anda",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Kami minta maaf itu tidak membantu. Apa yang terjadi?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Kami minta maaf itu tidak membantu. Apa yang terjadi?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Suara yang ditandai “online” berjalan di server pihak ketiga: teks dikirim ke sana untuk dibacakan. Suara lainnya berjalan di perangkat ini."
 };

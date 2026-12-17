@@ -78,5 +78,6 @@ window.IM_DIC = {
   "La nota que recibiste se agregó al final.": "De ontvangen notitie is aan het einde toegevoegd.",
   "Compartir la traducción": "Vertaling delen",
   "Tu nota": "Jouw notitie",
-  "Lamentamos que no te haya servido. ¿Qué pasó?": "Het spijt ons dat het niet geholpen heeft. Wat is er gebeurd?"
+  "Lamentamos que no te haya servido. ¿Qué pasó?": "Het spijt ons dat het niet geholpen heeft. Wat is er gebeurd?",
+  "Las voces marcadas «en línea» funcionan en servidores de terceros: el texto se envía allá para que lo lean. Las demás voces funcionan en tu equipo.": "Stemmen met de markering “online” werken op servers van derden: de tekst wordt daarheen gestuurd om te worden voorgelezen. De andere stemmen werken op dit apparaat."
 };
