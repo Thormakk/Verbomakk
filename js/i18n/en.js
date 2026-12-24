@@ -53,7 +53,7 @@ window.IM_DIC = {
   "1 palabra": "1 word",
   "{0} palabras": "{0} words",
   "No se pudo guardar: tu navegador no deja guardar datos de este sitio.": "Could not be saved: your browser does not allow saving data from this site.",
-  nota: "note",
+  nota: "Note",
   "Tocá de nuevo para borrarla": "Tap again to clear it",
   "Negrita cursiva": "Bold italics",
   "Manuscrita negrita": "Bold script",
