@@ -8,7 +8,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "Напишите сообщение.",
   "Enviando…": "Отправка…",
   "No se pudo enviar. Probá de nuevo en un rato.": "Не удалось отправить. Попробуйте ещё раз чуть позже.",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Мы рады. Если вы считаете, что мы можем что-то улучшить, <a href="/es/escribinos/">можете написать нам</a>.',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Нам приятно. Если вы считаете, что мы можем что-то улучшить, <a href="/es/escribinos/">можете написать нам</a>.',
   "Dio un error": "Произошла ошибка",
   "El resultado no fue el que esperaba": "Результат оказался не таким, как я ожидал",
   "Le faltó algo que necesitaba": "Не хватило того, что мне было нужно",

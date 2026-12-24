@@ -8,7 +8,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "Escreva sua mensagem.",
   "Enviando…": "Enviando…",
   "No se pudo enviar. Probá de nuevo en un rato.": "Não foi possível enviar. Tente de novo daqui a pouco.",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Estamos felizes. Se você acha que podemos melhorar algo, <a href="/es/escribinos/">pode nos escrever</a>.',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Ficamos felizes. Se você acha que podemos melhorar algo, <a href="/es/escribinos/">pode nos escrever</a>.',
   "Dio un error": "Deu um erro",
   "El resultado no fue el que esperaba": "O resultado não foi o que eu esperava",
   "Le faltó algo que necesitaba": "Algo de que eu precisava estava faltando",
