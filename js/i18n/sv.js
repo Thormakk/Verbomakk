@@ -8,7 +8,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "Skriv ditt meddelande.",
   "Enviando…": "Skickar…",
   "No se pudo enviar. Probá de nuevo en un rato.": "Kunde inte skicka. Försök igen om en stund.",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Vi är glada. Om du tror att vi kan förbättra något <a href="/es/escribinos/">kan du skriva till oss</a>.',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Vad roligt. Om du tror att vi kan förbättra något <a href="/es/escribinos/">kan du skriva till oss</a>.',
   "Dio un error": "Det blev ett fel",
   "El resultado no fue el que esperaba": "Resultatet blev inte vad jag förväntade mig",
   "Le faltó algo que necesitaba": "Något jag behövde saknades",

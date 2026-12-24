@@ -8,7 +8,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "メッセージを入力してください。",
   "Enviando…": "送信しています…",
   "No se pudo enviar. Probá de nuevo en un rato.": "送信できませんでした。しばらくしたらもう一度お試しください。",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': '私たちは嬉しいです。もし何か改善できると思うなら、 <a href="/es/escribinos/">私たちに手紙を書いてください</a>。',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'そう言っていただけてうれしいです。改善できる点があると思われる場合は、<a href="/es/escribinos/">こちらからご連絡ください</a>。',
   "Dio un error": "エラーが発生した",
   "El resultado no fue el que esperaba": "結果が期待どおりではなかった",
   "Le faltó algo que necesitaba": "必要なものがなかった",
